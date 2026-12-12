@@ -1,0 +1,24 @@
+name: Wrong suggestion or missing board
+description: A suggested value you think is wrong, or a controller, motor, battery or Refloat version that isn't supported.
+labels: [data]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board, controller, motor and battery
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+      description: The setting, what Board Check suggests, and what you think it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Every suggested value needs a source, e.g. Float Hub documentation, the manufacturer, VESC or Refloat source, or your own measurements (say so).
+    validations:
+      required: true

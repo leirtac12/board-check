@@ -1,0 +1,10 @@
+name: Question
+description: How something works, or whether Board Check supports your setup.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true

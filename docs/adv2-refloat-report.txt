@@ -1,0 +1,53 @@
+== Floatwheel ADV2 (April '25+) config audit ==
+Source:  offline: fixtures/adv2_refloat_dado.xml
+Profile: Floatwheel ADV2 (April '25+); CannonCore V3 motor (max 180 A); controller rated 270 A; pack 20S2P Samsung 50S (35 A/cell, 10 Ah); tire 290 mm
+Configs: motor no, Refloat Refloat 1.1.1-adv2 (surfdado/refloat, branch adv2_bms), app/IMU no
+
+Summary: 0 error, 0 warn, 0 info; 0 change(s) proposed; 0 check(s) need the connected board.
+
+-- Proposed changes (enabled rules) --
+(none)
+
+-- Findings --
+(none)
+
+-- Needs the connected board (phase 2) --
+(none)
+
+-- Consistency --
+C.low_voltage_order
+  Refloat LV tiltback                          60 V
+  l_battery_cut_start                            (missing mc.l_battery_cut_start, skipped)
+  l_battery_cut_end                              (missing mc.l_battery_cut_end, skipped)
+  current config:  NOT-LOADED - not enough values to compare
+  after changes:   NOT-LOADED - not enough values to compare
+C.high_voltage_order
+  Full charge (4.2 V x cells)                  84 V
+  Refloat HV tiltback                          85 V
+  l_battery_regen_cut_start                      (missing mc.l_battery_regen_cut_start, skipped)
+  l_battery_regen_cut_end                        (missing mc.l_battery_regen_cut_end, skipped)
+  l_max_vin                                      (missing mc.l_max_vin, skipped)
+  current config:  OK - order is correct
+  after changes:   OK - order is correct
+
+-- Board-specific values (belong to this board only; never copy them to or from another board) --
+Footpad sensor thresholds: fault_adc1=2, fault_adc2=2
+        If wrong: Check against this board's footpad readings (Refloat shows live ADC values); idle must sit well below the threshold.
+
+-- Optional rules (off by default) that would change something --
+B.tiltback_hv                  tiltback_hv 85 (4.25 V/cell) -> 84 (4.2 V/cell)
+        HV tiltback at 4.2 V/cell. NOT RECOMMENDED: 4.2 V/cell is exactly full charge, so pushback would trigger on almost any braking right after charging. Refloat recommends 4.3.
+
+-- Passing checks (6) --
+tiltback_hv = 85 (4.25 V/cell)
+tiltback_lv = 60 (3 V/cell)
+tiltback_hv/lv units: values are pack volts, as this build expects
+hertz = 832 Hz
+fault_pitch = 60 deg
+fault_roll = 60 deg
+
+-- Sources --
+refloat: Refloat parameter descriptions and code: github.com/lukash/refloat v1.3.1, and Dado's ADV2 build github.com/surfdado/refloat branch adv2_bms (1.1.1-adv2)
+opinion: Rider-proposed values (since removed). Off by default.
+consistency: Cross-field consistency check
+observation: Audit observation

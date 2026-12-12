@@ -1,0 +1,57 @@
+{
+  "comment": "Only fields listed under 'writable' may ever be written. 'neverWrite' patterns are a second, independent guard: a field matching any of them is refused even if someone adds it to 'writable'.",
+  "writable": {
+    "mcconf": [
+      "si_battery_cells",
+      "si_battery_ah",
+      "si_wheel_diameter",
+      "si_gear_ratio",
+      "l_battery_cut_start",
+      "l_battery_cut_end",
+      "l_battery_regen_cut_start",
+      "l_battery_regen_cut_end",
+      "l_in_current_max",
+      "l_in_current_min",
+      "l_max_vin",
+      "l_min_vin",
+      "l_current_max",
+      "l_current_min",
+      "l_abs_current_max",
+      "l_erpm_start",
+      "l_temp_accel_dec",
+      "l_temp_fet_start",
+      "l_temp_fet_end",
+      "l_temp_motor_start",
+      "l_temp_motor_end",
+      "m_fault_stop_time_ms",
+      "foc_short_ls_on_zero_duty",
+      "foc_temp_comp",
+      "foc_fw_current_max",
+      "foc_fw_q_current_factor",
+      "foc_fw_duty_start",
+      "foc_fw_ramp_time",
+      "bms.limit_mode"
+    ],
+    "refloat": [
+      "tiltback_hv",
+      "tiltback_lv"
+    ]
+  },
+  "neverWrite": [
+    "^foc_motor_",
+    "^foc_observer",
+    "^foc_hall",
+    "^hall_",
+    "encoder",
+    "^foc_offsets",
+    "^foc_current_k[pi]$",
+    "^foc_sat_comp",
+    "^foc_sl_erpm",
+    "^motor_type$",
+    "^sensor_mode$",
+    "^foc_sensor_mode$",
+    "^si_motor_poles$",
+    "^m_invert_direction$",
+    "^fault_"
+  ]
+}

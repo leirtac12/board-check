@@ -1,0 +1,1025 @@
+{
+ "source": {
+  "url": "https://pev.dev/t/2406",
+  "postVersion": 48,
+  "postUpdatedAt": "2026-10-26T21:09:18.545Z",
+  "appStoreVersion": "1.6.0",
+  "appStoreReleasedAt": "2026-10-16T19:14:19Z",
+  "contentSha256": "3cecbb14ed879ddc4b374c0496d8b10acef9785cafc2a2cbc967b3e2a3b7a979"
+ },
+ "lastUpdated": "10/26/26",
+ "appVersion": "v0.33.3",
+ "controllers": [
+  {
+   "name": "Floatwheel ADV",
+   "sampleRateHz": 800,
+   "ratedMaxA": 180,
+   "maxInputV": 96,
+   "defaultMotor": "CannonCore V2 (ADV1)",
+   "defaultBattery": "Floatwheel ADV (20s2p LR2170LA)",
+   "tireDiameterMm": 290
+  },
+  {
+   "name": "Floatwheel ADV2 (Early Batch)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 225,
+   "maxInputV": 96,
+   "defaultMotor": "CannonCore V3 (ADV2)",
+   "defaultBattery": "Floatwheel ADV2 (20s2p 50S)",
+   "tireDiameterMm": 290
+  },
+  {
+   "name": "Floatwheel ADV2 (April '25+)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 270,
+   "maxInputV": 96,
+   "defaultMotor": "CannonCore V3 (ADV2)",
+   "defaultBattery": "Floatwheel ADV2 (20s2p 50S)",
+   "tireDiameterMm": 290
+  },
+  {
+   "name": "Floatwheel Atom",
+   "sampleRateHz": 800,
+   "ratedMaxA": 180,
+   "maxInputV": 99,
+   "defaultMotor": "BabyCore (Atom)",
+   "defaultBattery": "Floatwheel Atom (22s2p RS50)",
+   "tireDiameterMm": 240
+  },
+  {
+   "name": "GTV Power Kit",
+   "sampleRateHz": 800,
+   "ratedMaxA": 180,
+   "maxInputV": 96,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "GT (18s2p P42A)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "XRV Power Kit",
+   "sampleRateHz": 800,
+   "ratedMaxA": 180,
+   "maxInputV": 96,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "PintV Power Kit",
+   "sampleRateHz": 800,
+   "ratedMaxA": 180,
+   "maxInputV": 96,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "Pint (15s2p VTC5D)",
+   "tireDiameterMm": 265
+  },
+  {
+   "name": "Thor300 / Thor301",
+   "sampleRateHz": 832,
+   "ratedMaxA": 300,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HS",
+   "defaultBattery": "Funwheel X7 (20s2p P28A)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Thor400",
+   "sampleRateHz": 832,
+   "ratedMaxA": 400,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "32s1p P45B",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Zeus400",
+   "sampleRateHz": 832,
+   "ratedMaxA": 400,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "32s1p P45B",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "GTFO Kit",
+   "sampleRateHz": 832,
+   "ratedMaxA": 300,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HS",
+   "defaultBattery": "GT (18s2p P42A)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "GTS-FO Kit",
+   "sampleRateHz": 832,
+   "ratedMaxA": 400,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore v2",
+   "defaultBattery": "GT S-Series",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Cheap FOCer v3",
+   "sampleRateHz": 832,
+   "ratedMaxA": 150,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Little FOCer v3",
+   "sampleRateHz": 800,
+   "ratedMaxA": 250,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Little FOCer v3.1",
+   "sampleRateHz": 832,
+   "ratedMaxA": 250,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Little FOCer v4",
+   "sampleRateHz": 832,
+   "ratedMaxA": 250,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Tronic 250R",
+   "sampleRateHz": 832,
+   "ratedMaxA": 250,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Tronic X12 (24S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 650,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HS",
+   "defaultBattery": "‘777’ VOW GT (24s2p P45B)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Tronic X12 (30S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 350,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "30s1p P45B",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ubox 85",
+   "sampleRateHz": 800,
+   "ratedMaxA": 250,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ubox 100",
+   "sampleRateHz": 800,
+   "ratedMaxA": 150,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "JetFleet F6 (32S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 225,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "30s1p P45B",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "JetFleet F6 (24S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 270,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "‘777’ VOW GT (24s2p P45B)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "JetFleet F6 (20S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 300,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HS",
+   "defaultBattery": "20s2p P28A",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ennoid MK8 (30S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 210,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "30s1p P45B",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ennoid MK8 (28S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 240,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore v2",
+   "defaultBattery": "GT S-Series",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ennoid MK8 (24S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 270,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "‘777’ VOW GT (24s2p P45B)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ennoid MK8 (20S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 300,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HS",
+   "defaultBattery": "20s2p Battery Kit",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ennoid MK8 Pro (30S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 400,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "30s1p P45B",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ennoid MK8 Pro (24S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 500,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "‘777’ VOW GT (24s2p P45B)",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Ennoid MK9 Pro (40S)",
+   "sampleRateHz": 832,
+   "ratedMaxA": 280,
+   "maxInputV": null,
+   "defaultMotor": "SuperFlux Mk3 HT",
+   "defaultBattery": "40s1p RS50",
+   "tireDiameterMm": 280
+  },
+  {
+   "name": "Raiden 7",
+   "sampleRateHz": 800,
+   "ratedMaxA": 250,
+   "maxInputV": null,
+   "defaultMotor": "Hypercore",
+   "defaultBattery": "XR / PintX (15s2p VTC6)",
+   "tireDiameterMm": 280
+  }
+ ],
+ "motors": [
+  {
+   "name": "Hypercore",
+   "currentMaxA": 120,
+   "poles": 30,
+   "resistance": {
+    "min": 80,
+    "max": 105,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 190,
+    "max": 230,
+    "margin": 30
+   },
+   "inductanceDiff": {
+    "min": 25,
+    "max": 55,
+    "margin": 45
+   },
+   "fluxLinkage": {
+    "min": 26,
+    "max": 30,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "Hypercore v2 (S-Series / XRC)",
+   "currentMaxA": 120,
+   "poles": 30,
+   "resistance": {
+    "min": 65,
+    "max": 85,
+    "margin": 15
+   },
+   "inductance": {
+    "min": 140,
+    "max": 200,
+    "margin": 20
+   },
+   "inductanceDiff": {
+    "min": 25,
+    "max": 55,
+    "margin": 45
+   },
+   "fluxLinkage": {
+    "min": 26,
+    "max": 30,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "Sidewinder",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 45,
+    "max": 60,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 100,
+    "max": 135,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 27,
+    "max": 29,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "SuperFlux Mk1",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 27,
+    "max": 35,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 105,
+    "max": 126,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 23,
+    "max": 25,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "SuperFlux Mk2 HS",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 33,
+    "max": 43,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 120,
+    "max": 144,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 24.5,
+    "max": 26.5,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "SuperFlux Mk2 HT",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 45,
+    "max": 59,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 175,
+    "max": 210,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 28.5,
+    "max": 30.5,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "SuperFlux Mk3 HS",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 33,
+    "max": 40,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 105,
+    "max": 125,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 23,
+    "max": 25,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "SuperFlux Mk3 HT",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 45,
+    "max": 60,
+    "margin": 20
+   },
+   "inductance": {
+    "min": 160,
+    "max": 210,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 28,
+    "max": 30.5,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "SuperFlux 5\" HS",
+   "currentMaxA": 140,
+   "poles": 30,
+   "resistance": {
+    "min": 40,
+    "max": 60,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 110,
+    "max": 140,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 23,
+    "max": 25,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "SuperFlux 5\" HT",
+   "currentMaxA": 140,
+   "poles": 30,
+   "resistance": {
+    "min": 65,
+    "max": 85,
+    "margin": 5
+   },
+   "inductance": {
+    "min": 160,
+    "max": 200,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 29,
+    "max": 31,
+    "margin": 1.5
+   }
+  },
+  {
+   "name": "CannonCore V1 (1st Batch)",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 90,
+    "max": 117,
+    "margin": 10
+   },
+   "inductance": {
+    "min": 190,
+    "max": 228,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 36,
+    "max": 38,
+    "margin": 2
+   }
+  },
+  {
+   "name": "CannonCore V2 (ADV1)",
+   "currentMaxA": 160,
+   "poles": 30,
+   "resistance": {
+    "min": 65,
+    "max": 85,
+    "margin": 10
+   },
+   "inductance": {
+    "min": 130,
+    "max": 156,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 29,
+    "max": 31,
+    "margin": 2.5
+   }
+  },
+  {
+   "name": "CannonCore V3 (ADV2)",
+   "currentMaxA": 180,
+   "poles": 30,
+   "resistance": {
+    "min": 55,
+    "max": 75,
+    "margin": 10
+   },
+   "inductance": {
+    "min": 75,
+    "max": 105,
+    "margin": 10
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 24.5,
+    "max": 27,
+    "margin": 2
+   }
+  },
+  {
+   "name": "BabyCore (Atom)",
+   "currentMaxA": 95,
+   "poles": 30,
+   "resistance": {
+    "min": 125,
+    "max": 165,
+    "margin": 20
+   },
+   "inductance": {
+    "min": 290,
+    "max": 350,
+    "margin": 20
+   },
+   "inductanceDiff": null,
+   "fluxLinkage": {
+    "min": 25,
+    "max": 31,
+    "margin": 2
+   }
+  }
+ ],
+ "batteries": [
+  {
+   "category": "Floatwheel",
+   "name": "Floatwheel ADV",
+   "cellType": "LR2170LA / DG40",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "Floatwheel",
+   "name": "Floatwheel ADV Pro",
+   "cellType": "Molicel P42A",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "Floatwheel",
+   "name": "Floatwheel ADV2",
+   "cellType": "Samsung 50S",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "Floatwheel",
+   "name": "Floatwheel Atom",
+   "cellType": "Reliance RS50",
+   "series": 22,
+   "parallel": 1
+  },
+  {
+   "category": "Fungineers",
+   "name": "Funwheel X7",
+   "cellType": "Molicel P28A",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "Stock",
+   "name": "GT S-Series",
+   "cellType": "Molicel P45B",
+   "series": 27,
+   "parallel": 1
+  },
+  {
+   "category": "Stock",
+   "name": "GT",
+   "cellType": "Molicel P42A",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "Stock",
+   "name": "XR Classic",
+   "cellType": "Molicel P30B",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "Stock",
+   "name": "XR / PintX",
+   "cellType": "Murata VTC6 / Samsung 30Q",
+   "series": 15,
+   "parallel": 2
+  },
+  {
+   "category": "Stock",
+   "name": "Pint",
+   "cellType": "Murata VTC5D",
+   "series": 15,
+   "parallel": 1
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "32s1p",
+   "cellType": "Reliance RS50",
+   "series": 32,
+   "parallel": 1
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "30s1p",
+   "cellType": "Reliance RS50",
+   "series": 30,
+   "parallel": 1
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "20s2p GT Pack",
+   "cellType": "Reliance RS50",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "20s2p XR Split Pack",
+   "cellType": "Reliance RS50",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "20s2p Battery Kit",
+   "cellType": "Molicel P30B",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "XRV PnP Kit",
+   "cellType": "Reliance RS50",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "18s2p",
+   "cellType": "Reliance RS50",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "26s1p",
+   "cellType": "Reliance RS50",
+   "series": 26,
+   "parallel": 1
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "Smart Link 32s2p",
+   "cellType": "Reliance RS50",
+   "series": 32,
+   "parallel": 2
+  },
+  {
+   "category": "IndySpeedControl",
+   "name": "Smart Link 30s2p",
+   "cellType": "Reliance RS50",
+   "series": 30,
+   "parallel": 2
+  },
+  {
+   "category": "The Board Garage",
+   "name": "FAS Pack",
+   "cellType": "Molicel P50B",
+   "series": 30,
+   "parallel": 1
+  },
+  {
+   "category": "The Board Garage",
+   "name": "‘777’ VOW GT",
+   "cellType": "Molicel P45B",
+   "series": 24,
+   "parallel": 2
+  },
+  {
+   "category": "The Board Garage",
+   "name": "GT ME4T Pack",
+   "cellType": "Samsung 50S",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "The Board Garage",
+   "name": "Extra Regular Pack",
+   "cellType": "Molicel P30B",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "The Board Garage",
+   "name": "Regular Pack",
+   "cellType": "Molicel P28A",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "The Board Garage",
+   "name": "19s2p",
+   "cellType": "Molicel P45B",
+   "series": 19,
+   "parallel": 2
+  },
+  {
+   "category": "The Board Garage",
+   "name": "XR ME4T Pack",
+   "cellType": "Samsung 50S",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "The Board Garage",
+   "name": "Power Pack",
+   "cellType": "Molicel P45B",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "Z Battery Solutions",
+   "name": "Speed Pack",
+   "cellType": "Molicel P28A",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "Z Battery Solutions",
+   "name": "Torque Pack [P42A]",
+   "cellType": "Molicel P42A",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "Z Battery Solutions",
+   "name": "Torque Pack [P45B]",
+   "cellType": "Molicel P45B",
+   "series": 18,
+   "parallel": 2
+  },
+  {
+   "category": "ChiBatterySystems",
+   "name": "CBCSO",
+   "cellType": "Murata VTC6 / Samsung 30Q",
+   "series": 20,
+   "parallel": 2
+  },
+  {
+   "category": "ChiBatterySystems",
+   "name": "CBXR - Original",
+   "cellType": "Molicel M35A / Sanyo 18650GA",
+   "series": 15,
+   "parallel": 3
+  },
+  {
+   "category": "ChiBatterySystems",
+   "name": "CBXR - VESC Power",
+   "cellType": "Molicel P28A",
+   "series": 15,
+   "parallel": 3
+  },
+  {
+   "category": "ChiBatterySystems",
+   "name": "CBXR Mini",
+   "cellType": "Sanyo 20700B",
+   "series": 15,
+   "parallel": 2
+  },
+  {
+   "category": "ChiBatterySystems",
+   "name": "CBSP",
+   "cellType": "Molicel P42A",
+   "series": 15,
+   "parallel": 1
+  },
+  {
+   "category": "ChiBatterySystems",
+   "name": "Quart - Standard",
+   "cellType": "Molicel P42A",
+   "series": 15,
+   "parallel": 1
+  },
+  {
+   "category": "ChiBatterySystems",
+   "name": "Quart - S Edition",
+   "cellType": "Samsung 50S",
+   "series": 15,
+   "parallel": 1
+  },
+  {
+   "category": "Other",
+   "name": "40s1p",
+   "cellType": "Reliance RS50",
+   "series": 40,
+   "parallel": 1
+  }
+ ],
+ "cells": [
+  {
+   "name": "Samsung 50S",
+   "dischargeMaxA": 35,
+   "capacityAh": 5
+  },
+  {
+   "name": "Molicel P42A",
+   "dischargeMaxA": 40,
+   "capacityAh": 4.2
+  },
+  {
+   "name": "Molicel P45B",
+   "dischargeMaxA": 45,
+   "capacityAh": 4.5
+  },
+  {
+   "name": "Molicel P50B",
+   "dischargeMaxA": 50,
+   "capacityAh": 5
+  },
+  {
+   "name": "Reliance RS50",
+   "dischargeMaxA": 60,
+   "capacityAh": 5
+  },
+  {
+   "name": "Linkdata 65P",
+   "dischargeMaxA": 50,
+   "capacityAh": 6.5
+  },
+  {
+   "name": "Ampace JP40",
+   "dischargeMaxA": 60,
+   "capacityAh": 4
+  },
+  {
+   "name": "EVE 40PL",
+   "dischargeMaxA": 60,
+   "capacityAh": 4
+  },
+  {
+   "name": "EVE 50PL",
+   "dischargeMaxA": 60,
+   "capacityAh": 5
+  },
+  {
+   "name": "LR2170LA / DG40 (ADV1)",
+   "dischargeMaxA": 40,
+   "capacityAh": 4
+  },
+  {
+   "name": "Molicel P28A",
+   "dischargeMaxA": 30,
+   "capacityAh": 2.8
+  },
+  {
+   "name": "Molicel P30B",
+   "dischargeMaxA": 35,
+   "capacityAh": 3
+  },
+  {
+   "name": "Molicel M35A / Sanyo 18650GA",
+   "dischargeMaxA": 10,
+   "capacityAh": 3.5
+  },
+  {
+   "name": "Murata VTC6 / Samsung 30Q",
+   "dischargeMaxA": 15,
+   "capacityAh": 3
+  },
+  {
+   "name": "Murata VTC5D",
+   "dischargeMaxA": 25,
+   "capacityAh": 2.8
+  },
+  {
+   "name": "Sanyo 20700B",
+   "dischargeMaxA": 20,
+   "capacityAh": 4
+  }
+ ],
+ "sections": [
+  {
+   "title": "(intro)",
+   "sha256": "82ce4a29d3836f0558a91eb14fcdfd27283ae8456c21478c5629c4483a975de8"
+  },
+  {
+   "title": "Controllers",
+   "sha256": "b7f0afdbabff6cda092e56bfe685cc987724a0ab1d3f5f14ec2bcaa0d45fa0aa"
+  },
+  {
+   "title": "Motors",
+   "sha256": "b29ab2fd4c11d3b7dee6a11610b2363eda2bf5516bbcbaace1fadf17d735f07a"
+  },
+  {
+   "title": "Batteries",
+   "sha256": "29101302a71407cf88d83656abde044de5489fb53804bfc41e5d5973d0d4d332"
+  },
+  {
+   "title": "Cell Types",
+   "sha256": "3e5dec8376cbfd626d7b26a8498153885c5096f0546686c91705b98c6f16909d"
+  },
+  {
+   "title": "SETUP SCREENS",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "title": "Motor Setup",
+   "sha256": "f1037029aea73204c52ba95d9558771dea3bc382f7bea081158e6880f6d1c7e6"
+  },
+  {
+   "title": "Battery Setup",
+   "sha256": "880746766ba19d54d7fa8f6fcfe95f11c66c4d469a6a37343b3f3e8b69ad0af3"
+  },
+  {
+   "title": "Configure FOC Parameters",
+   "sha256": "f6326a30cc3252b48d2d2cf4f3cf2db5089c6e3595759966df71d1e8115990f1"
+  },
+  {
+   "title": "Misc Parameters",
+   "sha256": "9881b16becf200bc79f297fb0eef1b59649b486ee464b82830119f38f032c32a"
+  },
+  {
+   "title": "OTHER BEHAVIORS",
+   "sha256": "17b2e04036b7812e5921361eb488328807f09a4e6307eae240f8dcdc9f1de115"
+  },
+  {
+   "title": "FLOATWHEEL ATOM",
+   "sha256": "8a109bc9ca61832603cda6a46f48043815f23e9f0e524e447472ab18625391f8"
+  },
+  {
+   "title": "CONTROLLERS w/o PHASE FILTERS",
+   "sha256": "3f0ae3463bc0cf6d89047041c74c9afc80218f621bf3c65bef4aefd2e5a02631"
+  },
+  {
+   "title": "JETFLEET EXCEPTIONS",
+   "sha256": "88c930636b74591246089fe373437d532baf1374ef59f125938f6fbf491fbf4d"
+  }
+ ],
+ "issues": [
+  "Floatwheel Atom: 'Floatwheel Atom (22s2p RS50)' says 22s2p but the battery table says 22s1p for 'Floatwheel Atom'; using the battery table",
+  "PintV Power Kit: 'Pint (15s2p VTC5D)' says 15s2p but the battery table says 15s1p for 'Pint'; using the battery table"
+ ]
+}

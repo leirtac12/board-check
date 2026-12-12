@@ -1,0 +1,72 @@
+# Weekly: refresh board data from its upstream sources and open a pull request.
+# Nothing is merged automatically: a person reviews the report and the diff.
+#   - Float Hub documentation (pev.dev): controllers, motors, batteries, cells
+#   - VESC Tool: firmware config layouts
+#   - bldc firmware: controller hardware limits
+#   - Refloat repos: package layouts and voltage units
+name: Sync board data
+
+on:
+  schedule:
+    - cron: '17 7 * * 1' # Mondays 07:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-board-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch upstream sources
+        run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Type check, test and build with the new data
+        id: check
+        continue-on-error: true
+        run: npm run typecheck && npm test && npm run build
+
+      - name: Add the check result to the report
+        run: |
+          if [ "${{ steps.check.outcome }}" = "success" ]; then
+            printf '## Checks\n\nType check, tests and build passed with the new data.\n' >> sync-report.md
+          else
+            printf '## Checks\n\n**Type check, tests or build FAILED with the new data. Do not merge until fixed.**\n' >> sync-report.md
+          fi
+          cat sync-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+        with:
+          branch: sync/board-data
+          delete-branch: true
+          title: Board data update
+          body-path: sync-report.md
+          commit-message: Update board data from upstream sources
+          add-paths: |
+            src/core/data/**
+            src/core/defs/**
+            sources/**
+
+      # A failed run emails the repository owner.
+      - name: Fail if the checks failed or Float Hub's docs look stale
+        run: |
+          if [ "${{ steps.check.outcome }}" != "success" ]; then echo "Checks failed with the new data"; exit 1; fi
+          if grep -q 'Possibly stale' sync-report.md; then echo "Float Hub documentation may be stale"; exit 1; fi

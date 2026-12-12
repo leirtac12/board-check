@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import floatHub from '../core/data/floathub.json';
+import { SUPPORTED_FIRMWARE } from '../core/config/defs.js';
+import { BUILD, dataDate } from '../build-info.js';
+
+const fh = floatHub as { lastUpdated: string | null; appVersion: string | null; source: { url: string } };
+const firmware = SUPPORTED_FIRMWARE.join(', ');
+---
+<Base
+  title="About Board Check"
+  description="How Board Check is built, where its recommended values come from, what information it uses and when it was last updated."
+>
+  <main class="about">
+    <section class="card">
+      <p class="eyebrow">About</p>
+      <h1>About Board Check</h1>
+      <p>Board Check is a free website that checks the settings of a VESC onewheel and helps you fix them safely. A rider built it as a side project, not a company. There is no account, no ads and nothing to pay.</p>
+      <p>This page explains how it works, what information it uses and where its suggestions come from, so you can decide whether to trust it with your board.</p>
+    </section>
+
+    <section class="card">
+      <h2>Last updated</h2>
+      <dl class="stamps">
+        <div><dt>App</dt><dd><time datetime={BUILD.updatedIso}>{BUILD.updated}</time>{BUILD.commit && <span class="muted"> · version <code>{BUILD.commit}</code></span>}</dd></div>
+        <div><dt>Board data</dt><dd>{dataDate(fh.lastUpdated)} <span class="muted">· from the <a href={fh.source.url} rel="noopener">Float Hub documentation</a>{fh.appVersion && ` (${fh.appVersion})`}</span></dd></div>
+        <div><dt>Checked for changes</dt><dd>Every week</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <ul class="ticks">
+        <li>It’s a web page, so there is nothing to install. Your browser talks to the board’s controller directly over Bluetooth, the same way the VESC Tool phone app does. It works in Chrome on Android and on computers. On iPhone it needs the free Bluefy browser, because Safari can’t use Bluetooth.</li>
+        <li>The checks run on your phone. Board Check reads the board’s settings, compares them with the recommended values for your controller, motor and battery, and lists anything that looks wrong and why.</li>
+        <li>Nothing changes until you choose what to apply and confirm it.</li>
+        <li>The page loads only its own files and talks only to its own site: no ad networks, no outside scripts, no tracking cookies. Your browser enforces this through the page’s security policy.</li>
+        <li>It’s written in TypeScript, and its automated tests run writing, read-back and restore against a simulated board.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Where the suggestions come from</h2>
+      <ul class="ticks">
+        <li><a href={fh.source.url} rel="noopener">Float Hub documentation</a>: recommended settings for each controller, motor and battery.</li>
+        <li>VESC firmware source and VESC Tool: each controller’s hardware limits and the exact layout of every setting.</li>
+        <li>Refloat’s own source code: what counts as a tune, and how settings change between Refloat versions.</li>
+        <li>The Floatwheel Atom Technical Reference Manual, a community guide compiled from the Floatwheel Atom Discord, for the Atom.</li>
+      </ul>
+      <p class="muted small">An automatic job checks these sources every week and prepares any changes for review. Nothing in the app changes until a person has checked them.</p>
+    </section>
+
+    <section class="card">
+      <h2>Before it changes anything</h2>
+      <ul class="ticks">
+        <li>It only works with firmware it can read exactly ({firmware}). Anything else is refused.</li>
+        <li>It never touches motor detection, sensor calibration or IMU calibration.</li>
+        <li>The wheel must be stopped, the board not engaged and the footpad free, and you confirm the board is lifted.</li>
+        <li>Battery changes are refused if the pack voltage the board reads doesn’t fit the cell count they assume, which catches a clearly wrong battery choice.</li>
+        <li>A full backup is saved on your phone first and offered as a download. If saving it fails, nothing is written.</li>
+        <li>After writing, it reads the board back and checks every value. Anything the board didn’t accept is shown to you.</li>
+        <li>You can restore any backup to the controller it came from.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>What information it uses</h2>
+
+      <h3>Read from your board</h3>
+      <p>The controller’s settings (motor, app and Refloat), its firmware version and name, and live values such as battery voltage and wheel speed, which the safety checks use.</p>
+
+      <h3>Kept only on your phone</h3>
+      <p>Backups, which stay in this browser’s storage and in the files you download, and a few app preferences such as your tire size. Clearing the site’s data in your browser removes them, but downloaded backup files stay where you saved them. The backup files themselves are never uploaded, but with board reports on, a report does include the same settings.</p>
+
+      <h3>Sent to Board Check, if board reports are on</h3>
+      <p>To help find and fix problems, the app saves a copy of:</p>
+      <ul class="plain">
+        <li>the settings it read (or the settings in files you loaded, but not the file names) and the live values, such as battery voltage</li>
+        <li>what it suggested, what you applied and whether it worked</li>
+        <li>any errors</li>
+        <li>the board model and parts you chose, and the steps the app went through</li>
+        <li>the type of phone or computer and browser, its language and screen size</li>
+        <li>a Board ID: a short code made from the controller’s serial number in a way that can’t be reversed. The serial number itself, or any part of it, is never sent.</li>
+      </ul>
+      <p>Reports are kept in private storage that only the developer can read. Demo boards are never reported. The first time you connect a board, the app asks about board reports before anything is sent.</p>
+
+      <h3>Never collected</h3>
+      <p>Your name, email, phone number, location or contacts. There is no account and there are no cookies. Like any website, the host (Vercel) sees your IP address when you load the page, but it isn’t stored in board reports. Visits are counted anonymously with Vercel Web Analytics, which uses no cookies.</p>
+    </section>
+
+    <section class="card sharing">
+      <label class="switch-row">
+        <span><b>Board reports on this device</b><small>On by default. Turn it off and nothing about your board is sent. The app works the same either way.</small></span>
+        <input type="checkbox" id="share-toggle" checked>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Use at your own risk</h2>
+      <p>Board Check changes settings on a vehicle you stand on. It is free software, provided as is, without any warranty. Its suggestions are a starting point, not a guarantee: you decide what to apply, and you are responsible for your board and how you ride it.</p>
+      <ul class="plain">
+        <li>Keep the backups it makes, and know how to restore one.</li>
+        <li>After any change, test the board gently, at low speed, before riding hard.</li>
+        <li>If something feels wrong, stop riding and restore your previous settings.</li>
+      </ul>
+      <p>Board Check is independent and is not affiliated with Floatwheel, Float Hub or the VESC project.</p>
+      <div class="actions"><a class="btn primary" href="/">Check my board</a></div>
+    </section>
+
+    <section class="card">
+      <h2>Source code and contact</h2>
+      <p>Board Check is open source under the GPL-3.0 license. You can read every line of it, including the safety checks and exactly what a board report contains, on <a href="https://github.com/leirtac12/board-check" rel="noopener">GitHub</a>.</p>
+      <p>Questions, problems or ideas: <a href="https://github.com/leirtac12/board-check/issues" rel="noopener">open an issue on GitHub</a>. If something went wrong with your board, include the Board ID the app shows, so the report can be found. Never post the controller’s serial number.</p>
+      <p class="muted small">Found a way the app could write an unsafe setting? Please report it privately through <a href="https://github.com/leirtac12/board-check/security" rel="noopener">GitHub’s security page</a> instead of a public issue.</p>
+    </section>
+  </main>
+
+  <script>
+    import { setSharing, sharingOn } from '../web/sharing.ts';
+    const box = document.getElementById('share-toggle') as HTMLInputElement | null;
+    if (box) {
+      box.checked = sharingOn();
+      box.addEventListener('change', () => setSharing(box.checked));
+    }
+  </script>
+</Base>

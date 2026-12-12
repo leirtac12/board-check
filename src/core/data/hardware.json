@@ -1,0 +1,3490 @@
+{
+ "source": {
+  "repo": "vedderb/bldc",
+  "commit": "e9e46af990ff2809c862c56f9c226d2be9fb1fcb",
+  "committedAt": "2026-11-09T20:26:18Z"
+ },
+ "hardware": {
+  "40": {
+   "files": [
+    "hwconf/other/vesc4/hw_40.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "45": {
+   "files": [
+    "hwconf/other/vesc4/hw_45.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "46": {
+   "files": [
+    "hwconf/other/vesc4/hw_46.h",
+    "hwconf/other/vesc4/hw_46_0005ohm.h",
+    "hwconf/other/vesc4/hw_46_33k.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "48": {
+   "files": [
+    "hwconf/other/vesc4/hw_48.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "49": {
+   "files": [
+    "hwconf/other/vesc4/hw_49.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "60": {
+   "files": [
+    "hwconf/trampa/vesc6/hw_60.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "410": {
+   "files": [
+    "hwconf/other/vesc4/hw_410.h",
+    "hwconf/other/vesc4/hw_410_0005ohm.h",
+    "hwconf/other/vesc4/hw_410_005ohm.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "100_250": {
+   "files": [
+    "hwconf/trampa/100_250/hw_100_250.h"
+   ],
+   "vin": [
+    11,
+    97
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    420
+   ]
+  },
+  "100_250_MKIII": {
+   "files": [
+    "hwconf/trampa/100_250_MKIII/hw_100_250_mkiii.h"
+   ],
+   "vin": [
+    11,
+    97
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    420
+   ]
+  },
+  "100_500": {
+   "files": [
+    "hwconf/trampa/100_500/hw_100_500.h"
+   ],
+   "vin": [
+    11,
+    96
+   ],
+   "current": [
+    -500,
+    500
+   ],
+   "currentIn": [
+    -500,
+    500
+   ],
+   "currentAbs": [
+    0,
+    650
+   ]
+  },
+  "140_300": {
+   "files": [
+    "hwconf/trampa/140_300/hw_140_300.h"
+   ],
+   "vin": [
+    11,
+    135
+   ],
+   "current": [
+    -350,
+    350
+   ],
+   "currentIn": [
+    -350,
+    350
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "60_100": {
+   "files": [
+    "hwconf/trampa/60_100/hw_60_100.h"
+   ],
+   "vin": [
+    11,
+    94
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    230
+   ]
+  },
+  "60_75": {
+   "files": [
+    "hwconf/trampa/60_75/hw_60_75.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60_75_MK2": {
+   "files": [
+    "hwconf/trampa/60_75/hw_60_75_mk2.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60_MK3": {
+   "files": [
+    "hwconf/trampa/vesc6/hw_60_mk3.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60_MK4": {
+   "files": [
+    "hwconf/trampa/vesc6/hw_60_mk4.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60_MK5": {
+   "files": [
+    "hwconf/trampa/vesc6/hw_60_mk5.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60_MK6": {
+   "files": [
+    "hwconf/trampa/vesc6/hw_60_mk6.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60_MK6_HP": {
+   "files": [
+    "hwconf/trampa/vesc6/hw_60_mk6_hp.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -160,
+    160
+   ],
+   "currentIn": [
+    -160,
+    160
+   ],
+   "currentAbs": [
+    0,
+    240
+   ]
+  },
+  "60_MK6_MAX": {
+   "files": [
+    "hwconf/trampa/vesc6/hw_60_mk6_max.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60v2_alva": {
+   "files": [
+    "hwconf/trampa/60_alva/hw_60v2_alva.h"
+   ],
+   "vin": [
+    6,
+    72
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60v2_alva_mk1": {
+   "files": [
+    "hwconf/trampa/60_alva/hw_60v2_alva_mk1.h"
+   ],
+   "vin": [
+    6,
+    72
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "60v2_alva_mk2": {
+   "files": [
+    "hwconf/trampa/60_alva/hw_60v2_alva_mk2.h"
+   ],
+   "vin": [
+    6,
+    72
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "75_100": {
+   "files": [
+    "hwconf/flipsky/hw_75_100.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "75_100_V2": {
+   "files": [
+    "hwconf/flipsky/hw_75_100_V2.h",
+    "hwconf/flipsky/hw_75_100_V2_005ohm.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "75_300": {
+   "files": [
+    "hwconf/trampa/75_300/hw_75_300.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "75_300_MKIV": {
+   "files": [
+    "hwconf/trampa/75_300_MKIV/hw_75_300_mkiv.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "75_300_R2": {
+   "files": [
+    "hwconf/trampa/75_300/hw_75_300_r2.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "75_300_R3": {
+   "files": [
+    "hwconf/trampa/75_300/hw_75_300_r3.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "75_600": {
+   "files": [
+    "hwconf/trampa/100_500/hw_75_600.h"
+   ],
+   "vin": [
+    11,
+    73
+   ],
+   "current": [
+    -600,
+    600
+   ],
+   "currentIn": [
+    -600,
+    600
+   ],
+   "currentAbs": [
+    0,
+    700
+   ]
+  },
+  "A100S_V4": {
+   "files": [
+    "hwconf/teamtriforceuk/a100s_v4/hw_a100s_v4.h"
+   ],
+   "vin": [
+    -1,
+    90
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    400
+   ]
+  },
+  "A200S V2.1": {
+   "files": [
+    "hwconf/teamtriforceuk/a200s_v2/hw_a200s_v2.1.h"
+   ],
+   "vin": [
+    18,
+    70
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -40,
+    180
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "A200S V2.2": {
+   "files": [
+    "hwconf/teamtriforceuk/a200s_v2/hw_a200s_v2.2.h"
+   ],
+   "vin": [
+    18,
+    70
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -40,
+    180
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "A200S_V3": {
+   "files": [
+    "hwconf/teamtriforceuk/a200s_v3/hw_a200s_v3.h"
+   ],
+   "vin": [
+    6,
+    75
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -200,
+    200
+   ],
+   "currentAbs": [
+    0,
+    350
+   ]
+  },
+  "A200S_V4": {
+   "files": [
+    "hwconf/teamtriforceuk/a200s_v4/v4/hw_a200s_v4.h"
+   ],
+   "vin": [
+    -1,
+    80
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -180,
+    180
+   ],
+   "currentAbs": [
+    0,
+    350
+   ]
+  },
+  "A200S_V41": {
+   "files": [
+    "hwconf/teamtriforceuk/a200s_v4/v41/hw_a200s_v41.h"
+   ],
+   "vin": [
+    -1,
+    90
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -180,
+    180
+   ],
+   "currentAbs": [
+    0,
+    450
+   ]
+  },
+  "a50s_12s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v22/hw_a50s_v22_12s.h"
+   ],
+   "vin": [
+    4,
+    56
+   ],
+   "current": [
+    -40,
+    40
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    50
+   ]
+  },
+  "a50s_12s_hg": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v22/hw_a50s_v22_12s_hg.h"
+   ],
+   "vin": [
+    4,
+    56
+   ],
+   "current": [
+    -40,
+    40
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    50
+   ]
+  },
+  "a50s_6s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v22/hw_a50s_v22_6s.h"
+   ],
+   "vin": [
+    4,
+    28
+   ],
+   "current": [
+    -40,
+    40
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    50
+   ]
+  },
+  "a50s_6s_hg": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v22/hw_a50s_v22_6s_hg.h"
+   ],
+   "vin": [
+    4,
+    28
+   ],
+   "current": [
+    -40,
+    40
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    50
+   ]
+  },
+  "a50s_dual_12s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_dual/hw_a50s_dual_12s.h"
+   ],
+   "vin": [
+    4,
+    56
+   ],
+   "current": [
+    -50,
+    50
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    60
+   ]
+  },
+  "a50s_dual_8s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_dual/hw_a50s_dual_8s.h"
+   ],
+   "vin": [
+    4,
+    37
+   ],
+   "current": [
+    -50,
+    50
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    60
+   ]
+  },
+  "a50s_v23_12s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v23/hw_a50s_v23_12s.h"
+   ],
+   "vin": [
+    4,
+    56
+   ],
+   "current": [
+    -85,
+    85
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "a50s_v23_20s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v23/hw_a50s_v23_20s.h"
+   ],
+   "vin": [
+    4,
+    90
+   ],
+   "current": [
+    -85,
+    85
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "a50s_v23_6s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v23/hw_a50s_v23_6s.h"
+   ],
+   "vin": [
+    4,
+    28
+   ],
+   "current": [
+    -85,
+    85
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "a50s_v23_8s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v23/hw_a50s_v23_8s.h"
+   ],
+   "vin": [
+    4,
+    37
+   ],
+   "current": [
+    -85,
+    85
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "a50s_v23c_12s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v23c/hw_a50s_v23c_12s.h"
+   ],
+   "vin": [
+    4,
+    56
+   ],
+   "current": [
+    -80,
+    80
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "a50s_v23c_8s": {
+   "files": [
+    "hwconf/teamtriforceuk/a50s_v23c/hw_a50s_v23c_8s.h"
+   ],
+   "vin": [
+    4,
+    37
+   ],
+   "current": [
+    -80,
+    80
+   ],
+   "currentIn": [
+    -40,
+    40
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "ADV200": {
+   "files": [
+    "hwconf/floatwheel/hw_adv200.h"
+   ],
+   "vin": [
+    18,
+    95
+   ],
+   "current": [
+    -180,
+    180
+   ],
+   "currentIn": [
+    -80,
+    80
+   ],
+   "currentAbs": [
+    0,
+    250
+   ]
+  },
+  "ADV500": {
+   "files": [
+    "hwconf/floatwheel/hw_adv500.h"
+   ],
+   "vin": [
+    18,
+    95
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    320
+   ]
+  },
+  "AXIOM": {
+   "files": [
+    "hwconf/other/hw_axiom.h"
+   ],
+   "vin": [
+    0,
+    525
+   ],
+   "current": [
+    -600,
+    600
+   ],
+   "currentIn": [
+    -500,
+    500
+   ],
+   "currentAbs": [
+    0,
+    800
+   ]
+  },
+  "Cheap_FOCer_2": {
+   "files": [
+    "hwconf/shaman/Cheap_FOCer_2/hw_Cheap_FOCer_2.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "Cheap_FOCer_2_v09": {
+   "files": [
+    "hwconf/shaman/Cheap_FOCer_2/hw_Cheap_FOCer_2_V09.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "Classic": {
+   "files": [
+    "hwconf/vesc/classic/hw_classic.h"
+   ],
+   "vin": [
+    14,
+    97
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -200,
+    200
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "Classicp": {
+   "files": [
+    "hwconf/vesc/classicp/hw_classicp.h"
+   ],
+   "vin": [
+    14,
+    97
+   ],
+   "current": [
+    -410,
+    410
+   ],
+   "currentIn": [
+    -410,
+    410
+   ],
+   "currentAbs": [
+    0,
+    600
+   ]
+  },
+  "DUET": {
+   "files": [
+    "hwconf/vesc/duet/hw_duet.h"
+   ],
+   "vin": [
+    11,
+    94
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "DUET XS100": {
+   "files": [
+    "hwconf/vesc/duet_xs/hw_duet_xs100.h"
+   ],
+   "vin": [
+    11,
+    94
+   ],
+   "current": [
+    -65,
+    65
+   ],
+   "currentIn": [
+    -65,
+    65
+   ],
+   "currentAbs": [
+    0,
+    110
+   ]
+  },
+  "DUET XS60": {
+   "files": [
+    "hwconf/vesc/duet_xs/hw_duet_xs60.h"
+   ],
+   "vin": [
+    11,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "EDU": {
+   "files": [
+    "hwconf/trampa/vesc_edu/hw_edu.h"
+   ],
+   "vin": [
+    5.5,
+    27
+   ],
+   "current": [
+    -50,
+    50
+   ],
+   "currentIn": [
+    -50,
+    50
+   ],
+   "currentAbs": [
+    0,
+    65
+   ]
+  },
+  "ENNOID_150V_mk8": {
+   "files": [
+    "hwconf/ENNOID/MK8/hw_ENNOID_150V_mk8.h"
+   ],
+   "vin": [
+    11,
+    145
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "Example": {
+   "files": [
+    "hwconf/example/hw_example.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "Flipsky_110_100": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_110/hw_flipsky_110_100.h"
+   ],
+   "vin": [
+    11,
+    150
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    420
+   ]
+  },
+  "Flipsky_110_200": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_110/hw_flipsky_110_200.h"
+   ],
+   "vin": [
+    11,
+    150
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    420
+   ]
+  },
+  "Flipsky_110_300": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_110/hw_flipsky_110_300.h"
+   ],
+   "vin": [
+    11,
+    150
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    420
+   ]
+  },
+  "Flipsky_110_350": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_110/hw_flipsky_110_350.h"
+   ],
+   "vin": [
+    11,
+    150
+   ],
+   "current": [
+    -350,
+    350
+   ],
+   "currentIn": [
+    -350,
+    350
+   ],
+   "currentAbs": [
+    0,
+    500
+   ]
+  },
+  "Flipsky_110_400": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_110/hw_flipsky_110_400.h"
+   ],
+   "vin": [
+    11,
+    150
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    550
+   ]
+  },
+  "Flipsky_412": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_v4/hw_flipsky_412.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "Flipsky_60": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_v6/hw_flipsky_60.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "Flipsky_60_MK5": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_v6/hw_flipsky_60_mk5.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "Flipsky_75": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_75/hw_flipsky_75.h"
+   ],
+   "vin": [
+    11,
+    90
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "Flipsky_75_450": {
+   "files": [
+    "hwconf/flipsky_official/flipsky_75_450/hw_flipsky_75_450.h"
+   ],
+   "vin": [
+    11,
+    90
+   ],
+   "current": [
+    -450,
+    450
+   ],
+   "currentIn": [
+    -450,
+    450
+   ],
+   "currentAbs": [
+    0,
+    495
+   ]
+  },
+  "FOCSTrot V3.0": {
+   "files": [
+    "hwconf/BMESC/hw_FOCSTrot_V3.h"
+   ],
+   "vin": [
+    18,
+    95
+   ],
+   "current": [
+    -180,
+    180
+   ],
+   "currentIn": [
+    -80,
+    80
+   ],
+   "currentAbs": [
+    0,
+    250
+   ]
+  },
+  "FOCSTrot V4.0": {
+   "files": [
+    "hwconf/BMESC/hw_FOCSTrot_V4.h"
+   ],
+   "vin": [
+    18,
+    140
+   ]
+  },
+  "FSESC_75_200_ALU": {
+   "files": [
+    "hwconf/flipsky/hw_fsesc_75_200_alu.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -280,
+    280
+   ],
+   "currentAbs": [
+    0,
+    450
+   ]
+  },
+  "FSESC75300": {
+   "files": [
+    "hwconf/flipsky/hw_fsesc_75_300.h"
+   ],
+   "vin": [
+    11,
+    90
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "GESC": {
+   "files": [
+    "hwconf/other/hw_gesc.h"
+   ],
+   "vin": [
+    12,
+    60
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "Go-FOC DV6 PRO": {
+   "files": [
+    "hwconf/makerx/hw_go_foc_dv6_pro.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -180,
+    180
+   ],
+   "currentIn": [
+    -180,
+    180
+   ],
+   "currentAbs": [
+    0,
+    250
+   ]
+  },
+  "Go-FOC G300": {
+   "files": [
+    "hwconf/makerx/hw_go_foc_g300.h"
+   ],
+   "vin": [
+    11,
+    96
+   ],
+   "current": [
+    -500,
+    500
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    650
+   ]
+  },
+  "Go-FOC HI200": {
+   "files": [
+    "hwconf/makerx/hw_go_foc_hi200.h"
+   ],
+   "vin": [
+    11,
+    75
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    400
+   ]
+  },
+  "Go-FOC HV200": {
+   "files": [
+    "hwconf/makerx/hw_go_foc_hv200.h"
+   ],
+   "vin": [
+    11,
+    97
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -200,
+    200
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "Go-FOC M100": {
+   "files": [
+    "hwconf/makerx/hw_go_foc_m100.h"
+   ],
+   "vin": [
+    11,
+    75
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "GP": {
+   "files": [
+    "hwconf/trampa/vesc_gp/hw_gp.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "HD60": {
+   "files": [
+    "hwconf/trampa/hd/hw_hd60.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "HD75": {
+   "files": [
+    "hwconf/trampa/hd/hw_hd75.h"
+   ],
+   "vin": [
+    6,
+    74
+   ],
+   "current": [
+    -80,
+    80
+   ],
+   "currentIn": [
+    -80,
+    80
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "ITR_X1": {
+   "files": [
+    "hwconf/itr/hw_itr_x1.h"
+   ],
+   "vin": [
+    11,
+    58
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -130,
+    130
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "JetFleetF6_20s": {
+   "files": [
+    "hwconf/JetFleet/hw_JetFleetF6_20s.h"
+   ],
+   "vin": [
+    18,
+    90
+   ],
+   "current": [
+    -260,
+    260
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    320
+   ]
+  },
+  "JetFleetF6_24s": {
+   "files": [
+    "hwconf/JetFleet/hw_JetFleetF6_24s.h"
+   ],
+   "vin": [
+    18,
+    110
+   ],
+   "current": [
+    -230,
+    230
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "JetFleetF6_32s": {
+   "files": [
+    "hwconf/JetFleet/hw_JetFleetF6_32s.h"
+   ],
+   "vin": [
+    18,
+    140
+   ],
+   "current": [
+    -180,
+    180
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    270
+   ]
+  },
+  "KA160": {
+   "files": [
+    "hwconf/ipm/ka160/hw_ka160.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -70,
+    70
+   ],
+   "currentIn": [
+    -70,
+    70
+   ],
+   "currentAbs": [
+    0,
+    140
+   ]
+  },
+  "KM75100": {
+   "files": [
+    "hwconf/kingmodel/hw_km_75_100.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "KM75300": {
+   "files": [
+    "hwconf/kingmodel/hw_km_75_300.h"
+   ],
+   "vin": [
+    11,
+    90
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -400,
+    400
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  },
+  "Little_FOCer": {
+   "files": [
+    "hwconf/shaman/Little_FOCer/hw_Little_FOCer.h"
+   ],
+   "vin": [
+    18,
+    95
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    175
+   ]
+  },
+  "Little_FOCer_V3": {
+   "files": [
+    "hwconf/shaman/Little_FOCer/hw_Little_FOCer_V3.h"
+   ],
+   "vin": [
+    18,
+    95
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    350
+   ]
+  },
+  "Little_FOCer_V3_1": {
+   "files": [
+    "hwconf/shaman/Little_FOCer/hw_Little_FOCer_V3_1.h"
+   ],
+   "vin": [
+    18,
+    95
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    350
+   ]
+  },
+  "Little_FOCer_V4": {
+   "files": [
+    "hwconf/shaman/Little_FOCer_4/hw_Little_FOCer_V4.h"
+   ],
+   "vin": [
+    18,
+    95
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    350
+   ]
+  },
+  "LUNA_BBSHD": {
+   "files": [
+    "hwconf/luna/bbshd/hw_luna_bbshd.h"
+   ],
+   "vin": [
+    30,
+    86
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    230
+   ]
+  },
+  "LUNA_M600_V2": {
+   "files": [
+    "hwconf/luna/m600/hw_luna_m600.h"
+   ],
+   "vin": [
+    6,
+    86
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -60,
+    60
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "LUNA_M600_V2_Rev5": {
+   "files": [
+    "hwconf/luna/m600/hw_luna_m600_Rev5.h"
+   ],
+   "vin": [
+    6,
+    86
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -60,
+    60
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "LUNA_M600_V2_Rev5_60V": {
+   "files": [
+    "hwconf/luna/m600/hw_luna_m600_Rev5_60V.h"
+   ],
+   "vin": [
+    6,
+    86
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -60,
+    60
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "Maxim_100": {
+   "files": [
+    "hwconf/vesc/maxim/hw_maxim_100.h"
+   ],
+   "vin": [
+    20,
+    97
+   ],
+   "current": [
+    -650,
+    650
+   ],
+   "currentIn": [
+    -650,
+    650
+   ],
+   "currentAbs": [
+    0,
+    900
+   ]
+  },
+  "Maxim_120": {
+   "files": [
+    "hwconf/vesc/maxim/hw_maxim_120.h"
+   ],
+   "vin": [
+    20,
+    115
+   ],
+   "current": [
+    -650,
+    650
+   ],
+   "currentIn": [
+    -650,
+    650
+   ],
+   "currentAbs": [
+    0,
+    900
+   ]
+  },
+  "Maxim_120_PH": {
+   "files": [
+    "hwconf/vesc/maxim/hw_maxim_120_ph.h"
+   ],
+   "vin": [
+    20,
+    115
+   ],
+   "current": [
+    -650,
+    650
+   ],
+   "currentIn": [
+    -650,
+    650
+   ],
+   "currentAbs": [
+    0,
+    900
+   ]
+  },
+  "Maxim_150": {
+   "files": [
+    "hwconf/vesc/maxim/hw_maxim_150.h"
+   ],
+   "vin": [
+    20,
+    145
+   ],
+   "current": [
+    -450,
+    450
+   ],
+   "currentIn": [
+    -450,
+    450
+   ],
+   "currentAbs": [
+    0,
+    800
+   ]
+  },
+  "Maxim_150_PH": {
+   "files": [
+    "hwconf/vesc/maxim/hw_maxim_150_ph.h"
+   ],
+   "vin": [
+    20,
+    145
+   ],
+   "current": [
+    -450,
+    450
+   ],
+   "currentIn": [
+    -450,
+    450
+   ],
+   "currentAbs": [
+    0,
+    800
+   ]
+  },
+  "Maximp_120": {
+   "files": [
+    "hwconf/vesc/maximp/hw_maximp_120.h"
+   ],
+   "vin": [
+    20,
+    115
+   ],
+   "current": [
+    -1000,
+    1000
+   ],
+   "currentIn": [
+    -1000,
+    1000
+   ],
+   "currentAbs": [
+    0,
+    1500
+   ]
+  },
+  "Maximp_120_PH": {
+   "files": [
+    "hwconf/vesc/maximp/hw_maximp_120_ph.h"
+   ],
+   "vin": [
+    20,
+    115
+   ],
+   "current": [
+    -1000,
+    1000
+   ],
+   "currentIn": [
+    -1000,
+    1000
+   ],
+   "currentAbs": [
+    0,
+    1500
+   ]
+  },
+  "Maximp_150": {
+   "files": [
+    "hwconf/vesc/maximp/hw_maximp_150.h"
+   ],
+   "vin": [
+    20,
+    145
+   ],
+   "current": [
+    -750,
+    750
+   ],
+   "currentIn": [
+    -750,
+    750
+   ],
+   "currentAbs": [
+    0,
+    1200
+   ]
+  },
+  "Maximp_150_PH": {
+   "files": [
+    "hwconf/vesc/maximp/hw_maximp_150_ph.h"
+   ],
+   "vin": [
+    20,
+    145
+   ],
+   "current": [
+    -750,
+    750
+   ],
+   "currentIn": [
+    -750,
+    750
+   ],
+   "currentAbs": [
+    0,
+    1200
+   ]
+  },
+  "MBOT": {
+   "files": [
+    "hwconf/other/hw_mbot.h"
+   ],
+   "vin": [
+    6,
+    94
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "Minim": {
+   "files": [
+    "hwconf/vesc/minim/hw_minim.h"
+   ],
+   "vin": [
+    11,
+    94
+   ],
+   "current": [
+    -65,
+    65
+   ],
+   "currentIn": [
+    -65,
+    65
+   ],
+   "currentAbs": [
+    0,
+    110
+   ]
+  },
+  "Minim W60": {
+   "files": [
+    "hwconf/vesc/minim/hw_minim_w60.h"
+   ],
+   "vin": [
+    11,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "MKSESC_100_300_HP": {
+   "files": [
+    "hwconf/makerbase/100_300_HP/hw_mksesc_100_300_hp.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -500,
+    500
+   ],
+   "currentIn": [
+    -500,
+    500
+   ],
+   "currentAbs": [
+    0,
+    650
+   ]
+  },
+  "MKSESC_75_100_OLD": {
+   "files": [
+    "hwconf/makerbase/75_100/hw_mksesc_75_100_old.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "MKSESC_75_100_V2": {
+   "files": [
+    "hwconf/makerbase/75_100_V2/hw_mksesc_75_100_v2.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "MKSESC_75_100_V2_OLD": {
+   "files": [
+    "hwconf/makerbase/75_100_V2/hw_mksesc_75_100_v2_old.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "MKSESC_75_200_V2": {
+   "files": [
+    "hwconf/makerbase/75_200_V2/hw_mksesc_75_200_v2.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -280,
+    280
+   ],
+   "currentAbs": [
+    0,
+    450
+   ]
+  },
+  "MKSESC_75_200_V2_OLD": {
+   "files": [
+    "hwconf/makerbase/75_200_V2/hw_mksesc_75_200_v2_old.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -280,
+    280
+   ],
+   "currentAbs": [
+    0,
+    450
+   ]
+  },
+  "MKSESC_84_100_HP": {
+   "files": [
+    "hwconf/makerbase/84_100_HP/hw_mksesc_84_100_hp.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "MKSESC_84_200_HP": {
+   "files": [
+    "hwconf/makerbase/84_200_HP/hw_mksesc_84_200_hp.h"
+   ],
+   "vin": [
+    6,
+    120
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -280,
+    280
+   ],
+   "currentAbs": [
+    0,
+    450
+   ]
+  },
+  "Pronto": {
+   "files": [
+    "hwconf/vesc/pronto/hw_pronto.h"
+   ],
+   "vin": [
+    20,
+    97
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -200,
+    200
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "R2": {
+   "files": [
+    "hwconf/other/hw_r2.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -100,
+    100
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "Raiden7": {
+   "files": [
+    "hwconf/other/hw_raiden7.h"
+   ],
+   "vin": [
+    24,
+    84
+   ],
+   "current": [
+    -275,
+    275
+   ],
+   "currentIn": [
+    -80,
+    140
+   ],
+   "currentAbs": [
+    0,
+    400
+   ]
+  },
+  "RB": {
+   "files": [
+    "hwconf/trampa/rb/hw_rb.h"
+   ],
+   "vin": [
+    11,
+    76
+   ],
+   "current": [
+    -130,
+    130
+   ],
+   "currentIn": [
+    -130,
+    130
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "RSR_DD_V1": {
+   "files": [
+    "hwconf/repas/RSR_DD_V1/hw_RSR_DD_V1.h",
+    "hwconf/repas/RSR_DD_V1/hw_RSR_DD_V1_005.h"
+   ],
+   "vin": [
+    5,
+    60
+   ],
+   "current": [
+    -20,
+    20
+   ],
+   "currentIn": [
+    -20,
+    20
+   ],
+   "currentAbs": [
+    0,
+    25
+   ]
+  },
+  "RSR_DD_V2": {
+   "files": [
+    "hwconf/repas/RSR_DD_V2/hw_RSR_DD_V2.h"
+   ],
+   "vin": [
+    5,
+    60
+   ],
+   "current": [
+    -20,
+    20
+   ],
+   "currentIn": [
+    -20,
+    20
+   ],
+   "currentAbs": [
+    0,
+    25
+   ]
+  },
+  "RSR_DD_V2.1": {
+   "files": [
+    "hwconf/repas/RSR_DD_V2/hw_RSR_DD_V2.1.h"
+   ],
+   "vin": [
+    5,
+    60
+   ],
+   "current": [
+    -20,
+    20
+   ],
+   "currentIn": [
+    -20,
+    20
+   ],
+   "currentAbs": [
+    0,
+    25
+   ]
+  },
+  "SOLO": {
+   "files": [
+    "hwconf/shaman/hw_solo.h"
+   ],
+   "vin": [
+    18,
+    105
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -20,
+    100
+   ],
+   "currentAbs": [
+    0,
+    175
+   ]
+  },
+  "SPARKF": {
+   "files": [
+    "hwconf/trampa/sparkf/hw_sparkf.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -120,
+    120
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "SPEsc V3.1_BMI": {
+   "files": [
+    "hwconf/other/hw_spesc.h"
+   ],
+   "vin": [
+    24,
+    85
+   ],
+   "current": [
+    -130,
+    130
+   ],
+   "currentIn": [
+    -80,
+    100
+   ],
+   "currentAbs": [
+    0,
+    140
+   ]
+  },
+  "STORMCORE_100D": {
+   "files": [
+    "hwconf/stormcore/100D/hw_stormcore_100d.h"
+   ],
+   "vin": [
+    6,
+    94
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "STORMCORE_100D_PARALLEL": {
+   "files": [
+    "hwconf/stormcore/100D/hw_stormcore_100d_parallel.h"
+   ],
+   "vin": [
+    6,
+    94
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    400
+   ]
+  },
+  "STORMCORE_100D_V2": {
+   "files": [
+    "hwconf/stormcore/100D/hw_stormcore_100d_v2.h"
+   ],
+   "vin": [
+    6,
+    94
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "STORMCORE_100DX": {
+   "files": [
+    "hwconf/stormcore/100D/hw_stormcore_100dx.h"
+   ],
+   "vin": [
+    6,
+    94
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    150
+   ]
+  },
+  "STORMCORE_100DX_PARALLEL": {
+   "files": [
+    "hwconf/stormcore/100D/hw_stormcore_100dx_parallel.h"
+   ],
+   "vin": [
+    6,
+    94
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    400
+   ]
+  },
+  "STORMCORE_100S": {
+   "files": [
+    "hwconf/stormcore/100S/hw_stormcore_100s.h"
+   ],
+   "vin": [
+    6,
+    92
+   ],
+   "current": [
+    -180,
+    180
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "STORMCORE_60D": {
+   "files": [
+    "hwconf/stormcore/60D/hw_stormcore_60d.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "STORMCORE_60D+": {
+   "files": [
+    "hwconf/stormcore/60D/hw_stormcore_60d+.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "STORMCORE_60Dxs": {
+   "files": [
+    "hwconf/stormcore/60D/hw_stormcore_60dxs.h"
+   ],
+   "vin": [
+    6,
+    57
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -120,
+    120
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "STR365": {
+   "files": [
+    "hwconf/vesc/str365/hw_str365.h"
+   ],
+   "vin": [
+    11,
+    97
+   ],
+   "current": [
+    -600,
+    600
+   ],
+   "currentIn": [
+    -600,
+    600
+   ],
+   "currentAbs": [
+    0,
+    820
+   ]
+  },
+  "STR365_150": {
+   "files": [
+    "hwconf/vesc/str365/hw_str365_150.h"
+   ],
+   "vin": [
+    20,
+    145
+   ],
+   "current": [
+    -600,
+    600
+   ],
+   "currentIn": [
+    -600,
+    600
+   ],
+   "currentAbs": [
+    0,
+    820
+   ]
+  },
+  "STR500": {
+   "files": [
+    "hwconf/trampa/str500/hw_str500.h"
+   ],
+   "vin": [
+    11,
+    97
+   ],
+   "current": [
+    -500,
+    500
+   ],
+   "currentIn": [
+    -500,
+    500
+   ],
+   "currentAbs": [
+    0,
+    720
+   ]
+  },
+  "STR500_01": {
+   "files": [
+    "hwconf/trampa/str500/hw_str500_01.h"
+   ],
+   "vin": [
+    11,
+    97
+   ],
+   "current": [
+    -800,
+    800
+   ],
+   "currentIn": [
+    -800,
+    800
+   ],
+   "currentAbs": [
+    0,
+    1200
+   ]
+  },
+  "STR500_HP": {
+   "files": [
+    "hwconf/trampa/str500/hw_str500_hp.h"
+   ],
+   "vin": [
+    11,
+    97
+   ],
+   "current": [
+    -800,
+    800
+   ],
+   "currentIn": [
+    -800,
+    800
+   ],
+   "currentAbs": [
+    0,
+    1200
+   ]
+  },
+  "Thor300": {
+   "files": [
+    "hwconf/fungineers/300/hw_Thor300_20s.h"
+   ],
+   "vin": [
+    18,
+    92
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    315
+   ]
+  },
+  "Thor301": {
+   "files": [
+    "hwconf/fungineers/301/hw_Thor301.h"
+   ],
+   "vin": [
+    38,
+    97
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    315
+   ]
+  },
+  "Thor400": {
+   "files": [
+    "hwconf/fungineers/400/hw_Thor400.h"
+   ],
+   "vin": [
+    38,
+    147
+   ],
+   "current": [
+    -350,
+    350
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    400
+   ]
+  },
+  "Thor400v2": {
+   "files": [
+    "hwconf/fungineers/400/hw_Thor400v2.h"
+   ],
+   "vin": [
+    38,
+    147
+   ],
+   "current": [
+    -350,
+    350
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    400
+   ]
+  },
+  "TRONIC_250R": {
+   "files": [
+    "hwconf/tronic/hw_TRONIC_250R.h"
+   ],
+   "vin": [
+    18,
+    110
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -20,
+    120
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "UBOX_126_100": {
+   "files": [
+    "hwconf/Ubox/126v/hw_ubox_126_100.h"
+   ],
+   "vin": [
+    16,
+    130
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "UBOX_126_160": {
+   "files": [
+    "hwconf/Ubox/126v/hw_ubox_126_160.h"
+   ],
+   "vin": [
+    16,
+    130
+   ],
+   "current": [
+    -240,
+    240
+   ],
+   "currentIn": [
+    -240,
+    240
+   ],
+   "currentAbs": [
+    0,
+    290
+   ]
+  },
+  "UBOX_SINGLE_100": {
+   "files": [
+    "hwconf/Ubox/100v/hw_ubox_single_100.h"
+   ],
+   "vin": [
+    11,
+    95
+   ],
+   "current": [
+    -135,
+    135
+   ],
+   "currentIn": [
+    -135,
+    135
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "UBOX_SINGLE_75": {
+   "files": [
+    "hwconf/Ubox/75v/hw_ubox_single_75.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -135,
+    135
+   ],
+   "currentIn": [
+    -135,
+    135
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "UBOX_SINGLE_80": {
+   "files": [
+    "hwconf/Ubox/100v/hw_ubox_single_80.h"
+   ],
+   "vin": [
+    11,
+    85
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    210
+   ]
+  },
+  "UBOX_SINGLE_85_200": {
+   "files": [
+    "hwconf/Ubox/100v/hw_ubox_single_85_200.h"
+   ],
+   "vin": [
+    11,
+    85
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    420
+   ]
+  },
+  "UBOX_V1_75_MICRO": {
+   "files": [
+    "hwconf/Ubox/75v/hw_ubox_v1_75_micro.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -135,
+    135
+   ],
+   "currentIn": [
+    -135,
+    135
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "UBOX_V1_75_TYPEC": {
+   "files": [
+    "hwconf/Ubox/75v/hw_ubox_v1_75_typec.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -135,
+    135
+   ],
+   "currentIn": [
+    -135,
+    135
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "UBOX_V2_100": {
+   "files": [
+    "hwconf/Ubox/100v/hw_ubox_v2_100.h"
+   ],
+   "vin": [
+    11,
+    95
+   ],
+   "current": [
+    -135,
+    135
+   ],
+   "currentIn": [
+    -135,
+    135
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "UBOX_V2_75": {
+   "files": [
+    "hwconf/Ubox/75v/hw_ubox_v2_75.h"
+   ],
+   "vin": [
+    11,
+    72
+   ],
+   "current": [
+    -135,
+    135
+   ],
+   "currentIn": [
+    -135,
+    135
+   ],
+   "currentAbs": [
+    0,
+    180
+   ]
+  },
+  "UNITY": {
+   "files": [
+    "hwconf/other/hw_unity.h"
+   ],
+   "vin": [
+    6,
+    59
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -100,
+    100
+   ],
+   "currentAbs": [
+    400,
+    402
+   ]
+  },
+  "VESC_BASIC": {
+   "files": [
+    "hwconf/vesc/basic/hw_basic.h"
+   ],
+   "vin": [
+    11,
+    94
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -130,
+    130
+   ],
+   "currentAbs": [
+    0,
+    160
+   ]
+  },
+  "VESC_BASIC_025": {
+   "files": [
+    "hwconf/vesc/basic/hw_basic_025.h"
+   ],
+   "vin": [
+    11,
+    94
+   ],
+   "current": [
+    -200,
+    200
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    300
+   ]
+  },
+  "VESC_BASIC_035": {
+   "files": [
+    "hwconf/vesc/basic/hw_basic_035.h"
+   ],
+   "vin": [
+    11,
+    94
+   ],
+   "current": [
+    -180,
+    180
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    250
+   ]
+  },
+  "Warrior6": {
+   "files": [
+    "hwconf/other/hw_warrior6.h"
+   ],
+   "vin": [
+    12,
+    60
+   ],
+   "current": [
+    -160,
+    160
+   ],
+   "currentIn": [
+    -99,
+    99
+   ],
+   "currentAbs": [
+    0,
+    200
+   ]
+  },
+  "X12_PRO24": {
+   "files": [
+    "hwconf/tronic/hw_x12_pro24.h"
+   ],
+   "vin": [
+    18,
+    115
+   ],
+   "current": [
+    -500,
+    500
+   ],
+   "currentIn": [
+    -250,
+    250
+   ],
+   "currentAbs": [
+    0,
+    600
+   ]
+  },
+  "X12_PRO30": {
+   "files": [
+    "hwconf/tronic/hw_x12_pro30.h"
+   ],
+   "vin": [
+    18,
+    135
+   ],
+   "current": [
+    -250,
+    250
+   ],
+   "currentIn": [
+    -200,
+    200
+   ],
+   "currentAbs": [
+    0,
+    350
+   ]
+  },
+  "Z400": {
+   "files": [
+    "hwconf/fungineers/Lightning400/hw_Lightning400.h"
+   ],
+   "vin": [
+    38,
+    147
+   ],
+   "current": [
+    -400,
+    400
+   ],
+   "currentIn": [
+    -250,
+    250
+   ],
+   "currentAbs": [
+    0,
+    480
+   ]
+  }
+ },
+ "uncertain": {}
+}

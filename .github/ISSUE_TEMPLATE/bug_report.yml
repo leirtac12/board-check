@@ -1,0 +1,42 @@
+name: Something went wrong
+description: An error, a check that looks wrong, or a change that didn't work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please **don't paste the controller's serial number (UUID)**.
+        The Board ID the app shows is enough to find your board's report.
+        If this could make the app write an unsafe value to a board, report it privately instead (see SECURITY.md).
+  - type: input
+    id: board-id
+    attributes:
+      label: Board ID
+      description: Shown on the board card after connecting. Leave empty if you used files or the demo.
+      placeholder: e.g. 3fa91c0b2e
+  - type: input
+    id: board
+    attributes:
+      label: Board and controller
+      placeholder: e.g. Floatwheel Atom, Thor400 conversion
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Firmware and Refloat version
+      placeholder: e.g. firmware 6.05, Refloat 1.3.1
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and browser
+      placeholder: e.g. Pixel 8, Chrome 131 / iPhone 15, Bluefy
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true

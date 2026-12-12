@@ -1,0 +1,55 @@
+== Floatwheel ADV config audit ==
+Source:  offline: fixtures/adv1_appcfg_dado.xml
+Profile: Floatwheel ADV; CannonCore V2 motor (max 160 A); controller rated 180 A; pack 20S2P LR2170LA / DG40 (40 A/cell); tire 290 mm
+Configs: motor no, Refloat no, app/IMU yes
+
+Summary: 0 error, 0 warn, 0 info; 0 change(s) proposed; 0 check(s) need the connected board.
+
+-- Proposed changes (enabled rules) --
+(none)
+
+-- Findings --
+(none)
+
+-- Needs the connected board (phase 2) --
+(none)
+
+-- Consistency --
+C.low_voltage_order
+  Refloat LV tiltback                            (missing rfv.tiltback_lv, skipped)
+  l_battery_cut_start                            (missing mc.l_battery_cut_start, skipped)
+  l_battery_cut_end                              (missing mc.l_battery_cut_end, skipped)
+  current config:  NOT-LOADED - not enough values to compare
+  after changes:   NOT-LOADED - not enough values to compare
+C.high_voltage_order
+  Full charge (4.2 V x cells)                  84 V
+  Refloat HV tiltback                            (missing rfv.tiltback_hv, skipped)
+  l_battery_regen_cut_start                      (missing mc.l_battery_regen_cut_start, skipped)
+  l_battery_regen_cut_end                        (missing mc.l_battery_regen_cut_end, skipped)
+  l_max_vin                                      (missing mc.l_max_vin, skipped)
+  current config:  NOT-LOADED - not enough values to compare
+  after changes:   NOT-LOADED - not enough values to compare
+
+-- Board-specific values (belong to this board only; never copy them to or from another board) --
+IMU calibration: imu_conf.rot_roll=2.155, imu_conf.rot_pitch=3, imu_conf.rot_yaw=0, imu_conf.accel_offsets__0=-0.0236952, imu_conf.accel_offsets__1=0.0115014, imu_conf.accel_offsets__2=0.0285517, imu_conf.gyro_offsets__0=0.471414, imu_conf.gyro_offsets__1=0.0492656, imu_conf.gyro_offsets__2=0.101081
+        If wrong: Run VESC Tool's IMU Wizard (gyroscope, accelerometer and orientation calibration) with the board still and level.
+CAN bus ID: controller_id=88
+        If wrong: Unique per controller on a CAN bus. Leave as is.
+
+-- Optional rules (off by default) that would change something --
+(none)
+
+-- Passing checks (8) --
+imu_conf.sample_rate_hz = 800 Hz
+imu_conf.gyro_offsets: calibrated
+imu_conf.gyro_offsets__0 = 0.471414 deg/s
+imu_conf.gyro_offsets__1 = 0.0492656 deg/s
+imu_conf.gyro_offsets__2 = 0.101081 deg/s
+imu_conf.accel_offsets__0 = -0.0236952 g
+imu_conf.accel_offsets__1 = 0.0115014 g
+imu_conf.accel_offsets__2 = 0.0285517 g
+
+-- Sources --
+floathub: Float Hub docs v0.33.3 (last updated 10/26/26), https://pev.dev/t/float-hub-documentation/2406. Community suggested values, not manufacturer specs.
+vesc_fw: VESC firmware 7.00 source (github.com/vedderb/bldc release_7_00): hwconf, mc_interface.c, mcpwm_foc.c
+imu_datasheet: IMU datasheets: ST LSM6DS3 zero-rate level typ. +/-10 dps; Bosch BMI160 offset typ. +/-3 dps gyro, +/-40 mg accel (+/-150 mg over lifetime)

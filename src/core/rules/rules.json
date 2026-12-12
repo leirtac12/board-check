@@ -1,0 +1,1448 @@
+{
+  "version": 3,
+  "sources": {
+    "floathub": "Float Hub docs v0.33.3 (last updated 10/26/26), https://pev.dev/t/float-hub-documentation/2406. Community suggested values, not manufacturer specs.",
+    "refloat": "Refloat parameter descriptions and code: github.com/lukash/refloat v1.3.1, and Dado's ADV2 build github.com/surfdado/refloat branch adv2_bms (1.1.1-adv2)",
+    "vesc_fw": "VESC firmware 7.00 source (github.com/vedderb/bldc release_7_00): hwconf, mc_interface.c, mcpwm_foc.c",
+    "consistency": "Cross-field consistency check",
+    "observation": "Audit observation",
+    "imu_datasheet": "IMU datasheets: ST LSM6DS3 zero-rate level typ. +/-10 dps; Bosch BMI160 offset typ. +/-3 dps gyro, +/-40 mg accel (+/-150 mg over lifetime)",
+    "floatwheel": "Floatwheel product pages (floatwheel.co)",
+    "rider": "The tire size you entered: the first number on the tire's sidewall, in inches (1 inch = 25.4 mm)",
+    "atom_manual": "Floatwheel Atom Technical Reference Manual v2 (community-compiled from the official Floatwheel Atom Discord, May-Dec 2026; surfdado, Tony, Nico Aleman). Community guidance, not a manufacturer spec."
+  },
+  "tables": {
+    "fw_current_tier": {
+      "comment": "Float Hub 'Field Weakening Current Max' tiers. First matching row wins. total = cell discharge max x P.",
+      "vars": {
+        "cells": "pack.cells",
+        "parallel": "pack.parallel",
+        "total": "pack.cellMaxDischargeA * pack.parallel"
+      },
+      "rows": [
+        {
+          "cellsMin": 30,
+          "value": 0
+        },
+        {
+          "cellsMin": 24,
+          "totalMin": 60,
+          "value": 20
+        },
+        {
+          "cellsMin": 24,
+          "totalMin": 45,
+          "value": 15
+        },
+        {
+          "cellsMin": 24,
+          "totalMin": 30,
+          "value": 10
+        },
+        {
+          "cellsMin": 24,
+          "value": 0
+        },
+        {
+          "cellsMin": 20,
+          "parallelMax": 1,
+          "totalMin": 60,
+          "value": 20
+        },
+        {
+          "cellsMin": 20,
+          "parallelMax": 1,
+          "totalMin": 45,
+          "value": 15
+        },
+        {
+          "cellsMin": 20,
+          "parallelMax": 1,
+          "totalMin": 30,
+          "value": 10
+        },
+        {
+          "cellsMin": 20,
+          "parallelMax": 1,
+          "value": 0
+        },
+        {
+          "totalMin": 80,
+          "value": 45
+        },
+        {
+          "totalMin": 60,
+          "value": 40
+        },
+        {
+          "totalMin": 40,
+          "value": 35
+        },
+        {
+          "totalMin": 30,
+          "value": 30
+        },
+        {
+          "value": "total"
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "A.si_battery_cells",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "si_battery_cells",
+      "kind": "equals",
+      "expected": "pack.cells",
+      "rationale": "Cell count drives every per-cell voltage calculation (including Refloat's per-cell tiltback) and the battery level estimate.",
+      "fix": "set",
+      "group": "battery",
+      "title": "Battery cell count",
+      "plain": "Tells the controller how many cells are in series. Battery percentage and every voltage limit depend on it."
+    },
+    {
+      "id": "A.si_battery_ah",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "si_battery_ah",
+      "kind": "equals",
+      "expected": "pack.capacityAh * pack.parallel",
+      "rationale": "Pack capacity (Ah per cell x P) for range and Wh estimates.",
+      "display": {
+        "unit": "Ah"
+      },
+      "fix": "set",
+      "group": "battery",
+      "title": "Battery capacity",
+      "plain": "Used for range and energy estimates in the app."
+    },
+    {
+      "id": "A.l_battery_cut_start",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "l_battery_cut_start",
+      "kind": "equals",
+      "expected": "pack.cellCutStartV * pack.cells",
+      "rationale": "Float Hub: 2.7 V per cell × cells in series. This is where the controller starts reducing power to protect the battery. Higher is more conservative and passes, as long as it stays below the Refloat low-battery pushback.",
+      "display": {
+        "unit": "V"
+      },
+      "fix": "set",
+      "group": "battery",
+      "title": "Low battery: start limiting power",
+      "plain": "Below this voltage the board starts reducing power to protect the battery. Higher is fine, as long as it stays below the low battery pushback.",
+      "limit": "min"
+    },
+    {
+      "id": "A.l_battery_cut_end",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "l_battery_cut_end",
+      "kind": "equals",
+      "expected": "pack.cellCutEndV * pack.cells",
+      "rationale": "Float Hub: 2.5 V per cell × cells in series. Full power cut. Higher passes if it stays below the start value.",
+      "display": {
+        "unit": "V"
+      },
+      "fix": "set",
+      "group": "battery",
+      "title": "Low battery: power fully off",
+      "plain": "At this voltage the board stops giving power. Higher is fine, as long as pushback warns you first.",
+      "limit": "min"
+    },
+    {
+      "id": "A.l_in_current_max",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "l_in_current_max",
+      "kind": "equals",
+      "expected": "min(pack.cellMaxDischargeA * pack.parallel, pack.batteryCurrentCapA)",
+      "rationale": "Battery discharge limit = cell discharge max (Float Hub cell table) x P, capped at 90 A. Above this the cells are pushed past their rating.",
+      "display": {
+        "unit": "A"
+      },
+      "fix": "set",
+      "group": "battery",
+      "title": "Battery power limit",
+      "plain": "The most current the board may pull from the battery. Lower is fine; above your cells' rating, the battery wears faster and runs hotter.",
+      "limit": "max"
+    },
+    {
+      "id": "A.l_in_current_min",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "l_in_current_min",
+      "kind": "equals",
+      "expected": "-min(pack.cellMaxDischargeA * pack.parallel, pack.regenCapA)",
+      "rationale": "Battery regen (charging) limit: -(cell max x P), capped at 35 A for 1P, 45 A for 2P, 20 A x P for 3P+ (Float Hub).",
+      "display": {
+        "unit": "A"
+      },
+      "fix": "set",
+      "group": "battery",
+      "title": "Battery charging limit when braking",
+      "plain": "Braking sends energy back into the battery. This caps how hard it charges the cells. Gentler is fine.",
+      "limit": "absMax"
+    },
+    {
+      "id": "A.l_max_vin",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_max_vin",
+      "kind": "equals",
+      "expected": "min(board.vinMax, device.hwVinMax)",
+      "rationale": "Over-voltage fault threshold. Float Hub's controller table gives it per controller ('Firmware Max' means 200 V, which the firmware then lowers to the controller's hardware limit). Board Check uses the hardware limit from the VESC firmware source for your controller, so it never suggests more than the controller accepts.",
+      "display": {
+        "unit": "V"
+      },
+      "fix": "set",
+      "group": "safety",
+      "title": "Over-voltage cutoff",
+      "plain": "If the battery voltage goes above this, the controller cuts the motor. It needs enough room above a full charge."
+    },
+    {
+      "id": "A.l_min_vin",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_min_vin",
+      "kind": "equals",
+      "expected": "board.vinMin",
+      "rationale": "Float Hub: 'Minimum Input Voltage: 18 V'.",
+      "display": {
+        "unit": "V"
+      },
+      "fix": "set",
+      "group": "safety",
+      "title": "Under-voltage cutoff",
+      "plain": "If the voltage drops below this, the controller stops."
+    },
+    {
+      "id": "A.l_current_max",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_current_max",
+      "kind": "equals",
+      "expected": "min(board.motorMaxA, board.controllerRatedA / 1.5)",
+      "rationale": "Float Hub: the motor's current max from its motor table. If 150% of that is more than the controller's rating, Float Hub lowers it to rating ÷ 1.5. Lower passes.",
+      "display": {
+        "unit": "A"
+      },
+      "fix": "set",
+      "group": "motor",
+      "title": "Motor power limit",
+      "plain": "The most current sent to the motor when accelerating or climbing. Lower is fine; above the motor's rating is not.",
+      "limit": "max"
+    },
+    {
+      "id": "A.l_current_min",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_current_min",
+      "kind": "equals",
+      "expected": "-min(board.motorMaxA, board.controllerRatedA / 1.5)",
+      "rationale": "Float Hub: the same value as the motor power limit, as braking current. Gentler passes.",
+      "display": {
+        "unit": "A"
+      },
+      "fix": "set",
+      "group": "motor",
+      "title": "Motor braking limit",
+      "plain": "The most current the motor uses for braking. Gentler is fine; above the motor's rating is not.",
+      "limit": "absMax"
+    },
+    {
+      "id": "A.l_abs_current_max",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_abs_current_max",
+      "kind": "equals",
+      "expected": "min(1.5 * board.motorMaxA, board.controllerRatedA)",
+      "rationale": "Float Hub: 150% of the motor power limit, capped at the controller's rated current from Float Hub's controller table.",
+      "display": {
+        "unit": "A"
+      },
+      "fix": "set",
+      "group": "safety",
+      "title": "Emergency current cutoff",
+      "plain": "A last-resort cut if current spikes far beyond normal. It needs headroom above the motor limit, but no more than the controller can take."
+    },
+    {
+      "id": "A.l_erpm_start",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_erpm_start",
+      "kind": "equals",
+      "expected": 0.9,
+      "rationale": "Float Hub sets 'ERPM Limit Start: 90%' for the Floatwheel Atom only. Other boards are not checked.",
+      "fix": "set",
+      "group": "motor",
+      "title": "Top speed limiter start",
+      "plain": "Where power starts easing off as you approach the speed limit. A low value makes the limit feel soft and early.",
+      "display": {
+        "percent": true
+      },
+      "appliesWhen": {
+        "expr": "board.atomExtras",
+        "in": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "A.foc_short_ls_on_zero_duty",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "foc_short_ls_on_zero_duty",
+      "kind": "equals",
+      "expected": 1,
+      "rationale": "Float Hub enables this for the Floatwheel Atom and JetFleet controllers only. Other boards are not checked.",
+      "fix": "set",
+      "group": "motor",
+      "title": "Hold when stopped",
+      "plain": "Helps the wheel hold still when stopped, so the board does not roll away on a slope.",
+      "display": {
+        "labels": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "appliesWhen": {
+        "expr": "board.shortLsOnZeroDuty",
+        "in": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "A.foc_temp_comp",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "foc_temp_comp",
+      "kind": "equals",
+      "expected": 1,
+      "rationale": "Float Hub writes 'Temperature Compensation: Enabled' at the end of every setup.",
+      "fix": "set",
+      "group": "motor",
+      "title": "Motor temperature compensation",
+      "plain": "Keeps motor control accurate at low speed as the motor warms up.",
+      "display": {
+        "labels": {
+          "0": "Off",
+          "1": "On"
+        }
+      }
+    },
+    {
+      "id": "A.foc_fw_current_max",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "foc_fw_current_max",
+      "kind": "equals",
+      "expectedLookup": "fw_current_tier",
+      "rationale": "Float Hub's field-weakening table, based on cells in series and the battery's total current rating. It is a ceiling: less passes (a little less top-end).",
+      "display": {
+        "unit": "A"
+      },
+      "fix": "set",
+      "group": "motor",
+      "title": "Top-end boost (field weakening)",
+      "plain": "Extra current for more top speed. Anything up to this passes; more draws more from the battery than its cells are rated for.",
+      "limit": "max"
+    },
+    {
+      "id": "A.si_wheel_diameter",
+      "source": "rider",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "si_wheel_diameter",
+      "kind": "equals",
+      "expected": "board.riderTireMm / 1000",
+      "rationale": "Compared with the tire size you entered, converted from inches to millimetres. A tire's real rolling diameter differs a little from its nominal size, so anything within a quarter inch (6.35 mm) of it passes. Checked only when you enter your tire size.",
+      "display": {
+        "unit": "mm",
+        "scale": 1000,
+        "decimals": 0
+      },
+      "fix": "set",
+      "group": "ride",
+      "title": "Wheel size",
+      "plain": "VESC Tool uses the wheel diameter to work out speed and distance. It doesn't change how the board rides, but a wrong size makes those readings wrong.",
+      "acceptMin": "(board.riderTireMm - 6.35) / 1000",
+      "acceptMax": "(board.riderTireMm + 6.35) / 1000"
+    },
+    {
+      "id": "A.bms.limit_mode",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "bms.limit_mode",
+      "kind": "equals",
+      "expected": 0,
+      "rationale": "Float Hub writes 'BMS Limit Modes: All Disabled' at the end of every setup.",
+      "fix": "set",
+      "group": "battery",
+      "title": "BMS current limiting",
+      "plain": "Lets a smart BMS limit power. Float Hub turns all of these off, so a BMS cannot cut power unexpectedly.",
+      "display": {
+        "labels": {
+          "0": "Off"
+        }
+      }
+    },
+    {
+      "id": "A.l_temp_accel_dec",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "l_temp_accel_dec",
+      "kind": "equals",
+      "expected": 0,
+      "rationale": "Float Hub 'Acceleration Temp Decrease: 0%'.",
+      "fix": "set",
+      "group": "motor",
+      "title": "Reduce acceleration when hot",
+      "plain": "Reduces acceleration as the controller heats up. Float Hub sets this to 0%.",
+      "display": {
+        "percent": true
+      }
+    },
+    {
+      "id": "A.foc_fw_q_current_factor",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_fw_q_current_factor",
+      "kind": "equals",
+      "expected": 0.02,
+      "rationale": "Float Hub 'Field Weakening Q Current Factor: 2.0%'.",
+      "fix": "set",
+      "group": "motor",
+      "title": "Top-end boost balance",
+      "plain": "A fine-tuning value for the top-end boost. Float Hub sets 2%.",
+      "display": {
+        "percent": true
+      }
+    },
+    {
+      "id": "A.m_fault_stop_time_ms",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "m_fault_stop_time_ms",
+      "kind": "equals",
+      "expected": 50,
+      "rationale": "Float Hub 'Fault Stop Time: 50 ms'.",
+      "display": {
+        "unit": "ms"
+      },
+      "fix": "set",
+      "group": "safety",
+      "title": "Fault stop time",
+      "plain": "How long the controller stays off after a fault. Float Hub sets 50 ms."
+    },
+    {
+      "id": "A.si_gear_ratio",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "si_gear_ratio",
+      "kind": "equals",
+      "expected": 1,
+      "rationale": "Float Hub 'Gear Ratio: 1.0'. Onewheel hub motors have no gearing.",
+      "fix": "set",
+      "group": "ride",
+      "title": "Gear ratio",
+      "plain": "Hub motors have no gearing, so this must be 1."
+    },
+    {
+      "id": "A.motor_r",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "foc_motor_r",
+      "kind": "range",
+      "min": "motor.rMinMilliOhm / 1000",
+      "max": "motor.rMaxMilliOhm / 1000",
+      "margin": "motor.rMarginMilliOhm / 1000",
+      "rationale": "Float Hub's expected range for this motor (minimum, maximum and a small caution margin). Out of range usually means the motor setup failed or was done on a different motor.",
+      "display": {
+        "scale": 1000,
+        "unit": "mOhm",
+        "decimals": 2
+      },
+      "fix": "none",
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "group": "calibration",
+      "title": "Motor detection: resistance",
+      "plain": "Measured during motor setup. Far outside the expected range usually means the setup failed or should be redone.",
+      "procedure": "motorWizard"
+    },
+    {
+      "id": "A.motor_l",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "foc_motor_l",
+      "kind": "range",
+      "min": "motor.lMinMicroH / 1000000",
+      "max": "motor.lMaxMicroH / 1000000",
+      "margin": "motor.lMarginMicroH / 1000000",
+      "rationale": "Float Hub's expected range for this motor (minimum, maximum and a small caution margin).",
+      "display": {
+        "scale": 1000000,
+        "unit": "uH",
+        "decimals": 2
+      },
+      "fix": "none",
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "group": "calibration",
+      "title": "Motor detection: inductance",
+      "plain": "Measured during motor setup. Far outside the expected range usually means the setup failed or should be redone.",
+      "procedure": "motorWizard"
+    },
+    {
+      "id": "A.motor_flux",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "foc_motor_flux_linkage",
+      "kind": "range",
+      "min": "motor.fluxMinMilliWb / 1000",
+      "max": "motor.fluxMaxMilliWb / 1000",
+      "margin": "motor.fluxMarginMilliWb / 1000",
+      "rationale": "Float Hub's expected range for this motor (minimum, maximum and a small caution margin).",
+      "display": {
+        "scale": 1000,
+        "unit": "mWb",
+        "decimals": 2
+      },
+      "fix": "none",
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "group": "calibration",
+      "title": "Motor detection: magnet strength",
+      "plain": "Measured during motor setup. Far outside the expected range usually means the setup failed or should be redone.",
+      "procedure": "motorWizard"
+    },
+    {
+      "id": "A.motor_poles",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "si_motor_poles",
+      "kind": "range",
+      "min": "board.motorPoles",
+      "max": "board.motorPoles",
+      "rationale": "The pole count from Float Hub's motor table for the selected motor. Check only: it is set by the motor setup.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Motor pole count",
+      "plain": "Must match the motor's magnet pole count. A wrong value makes speed and distance wrong.",
+      "procedure": "motorWizard",
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning."
+    },
+    {
+      "id": "A.foc_current_kp",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_current_kp",
+      "kind": "range",
+      "min": "mc.foc_motor_l * 1000 * 0.98",
+      "max": "mc.foc_motor_l * 1000 * 1.02",
+      "rationale": "Float Hub: Current KP = inductance (µH) ÷ 1000, from the motor setup. A mismatch means the gains were not recalculated after the last setup.",
+      "fix": "none",
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "group": "calibration",
+      "title": "Motor control tuning (KP)",
+      "plain": "Calculated from the motor setup. A mismatch means it was not updated after the last setup.",
+      "procedure": "motorWizard"
+    },
+    {
+      "id": "A.foc_current_ki",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_current_ki",
+      "kind": "range",
+      "min": "mc.foc_motor_r * 1000 * 0.98",
+      "max": "mc.foc_motor_r * 1000 * 1.02",
+      "rationale": "Float Hub: Current KI = resistance (mΩ), from the motor setup.",
+      "fix": "none",
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "group": "calibration",
+      "title": "Motor control tuning (KI)",
+      "plain": "Calculated from the motor setup. A mismatch means it was not updated after the last setup.",
+      "procedure": "motorWizard"
+    },
+    {
+      "id": "A.foc_observer_type",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_observer_type",
+      "kind": "range",
+      "min": "motor.observerType",
+      "max": "motor.observerType",
+      "enumNames": [
+        "Ortega Original",
+        "MXLemming",
+        "Ortega Lambda Comp",
+        "MXLemming Lambda Comp",
+        "MXV",
+        "MXV Lambda Comp",
+        "MXV Lambda Comp Lin"
+      ],
+      "rationale": "Float Hub 'Observer Defaults': MXLemming Lambda Comp for CannonCore V3 and BabyCore, Ortega Original for Hypercore (crunch fix), Ortega Lambda Comp otherwise. Motor tuning: check only.",
+      "fix": "none",
+      "group": "motor",
+      "title": "Motor position method (observer)",
+      "plain": "How the controller estimates the motor's position. Float Hub's setup uses the value shown for this motor. Board Check does not change it."
+    },
+    {
+      "id": "A.foc_sat_comp_mode",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_sat_comp_mode",
+      "kind": "range",
+      "min": "motor.satCompMode",
+      "max": "motor.satCompMode",
+      "enumNames": [
+        "Disabled",
+        "Factor",
+        "Lambda",
+        "Lambda and Factor"
+      ],
+      "rationale": "Float Hub 'Observer Defaults': Disabled for CannonCore V3, BabyCore and Hypercore (crunch fix), Lambda otherwise. Check only.",
+      "fix": "none",
+      "group": "motor",
+      "title": "Saturation compensation",
+      "plain": "A motor-tuning option. Float Hub's setup uses the value shown for this motor. Board Check does not change it."
+    },
+    {
+      "id": "A.calibrate_on_boot",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_offsets_cal_mode",
+      "kind": "bitClear",
+      "bit": 0,
+      "rationale": "'Calibrate on Boot: Off'. With it on, boot is slower and calibration fails if a fault is active at boot. Offset-related: check only. Firmware 6.06+: bit 0 of foc_offsets_cal_mode.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Calibrate on every start",
+      "plain": "Recalibrates the current sensors at every power-on. Float Hub turns it off: startup is faster, and it cannot fail because of a fault at boot.",
+      "ifPresent": true
+    },
+    {
+      "id": "A.calibrate_on_boot_605",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_offsets_cal_on_boot",
+      "kind": "range",
+      "rationale": "'Calibrate on Boot: Off'. Firmware 6.05 stores this as foc_offsets_cal_on_boot (6.06 moved it into foc_offsets_cal_mode). Check only.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Calibrate on every start",
+      "plain": "Recalibrates the current sensors at every power-on. Float Hub turns it off: startup is faster, and it cannot fail because of a fault at boot.",
+      "ifPresent": true,
+      "min": 0,
+      "max": 0,
+      "display": {
+        "labels": {
+          "0": "Off",
+          "1": "On"
+        }
+      }
+    },
+    {
+      "id": "A.foc_hall_interp_erpm",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_hall_interp_erpm",
+      "kind": "range",
+      "min": 250,
+      "max": 250,
+      "rationale": "Float Hub 'Hall Interpolation ERPM: 250'. Check only.",
+      "fix": "none",
+      "appliesWhen": {
+        "expr": "mc.foc_sensor_mode",
+        "in": [
+          2
+        ]
+      },
+      "group": "calibration",
+      "title": "Hall sensor smoothing",
+      "plain": "Speed below which the hall sensors are smoothed. Float Hub sets 250 ERPM."
+    },
+    {
+      "id": "A.foc_sl_erpm_start_ratio",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_sl_erpm_start",
+      "kind": "range",
+      "min": "board.slErpmStartRatio * mc.foc_sl_erpm * 0.99",
+      "max": "board.slErpmStartRatio * mc.foc_sl_erpm * 1.01",
+      "rationale": "Float Hub 'Sensored ERPM Start: 0.9 × Sensorless ERPM' (JetFleet 0.8). Check only.",
+      "fix": "none",
+      "appliesWhen": {
+        "expr": "mc.foc_sensor_mode",
+        "in": [
+          2
+        ]
+      },
+      "group": "calibration",
+      "title": "Sensor to sensorless handover",
+      "plain": "The speed where the controller starts handing over from the hall sensors to sensorless control."
+    },
+    {
+      "id": "A.bms_type",
+      "source": "floatwheel",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "bms.type",
+      "kind": "range",
+      "min": "board.hasCanBms",
+      "max": "board.hasCanBms",
+      "enumNames": [
+        "None",
+        "VESC BMS"
+      ],
+      "rationale": "Floatwheel: the ADV2 has a smart BMS on CAN; the Atom has a charge-only BMS. Not known for other boards. Check only.",
+      "fix": "none",
+      "group": "battery",
+      "title": "BMS type",
+      "plain": "Should match whether the board has a smart BMS connected over CAN."
+    },
+    {
+      "id": "F.hall_table",
+      "source": "vesc_fw",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "foc_hall_table",
+      "kind": "hallTable",
+      "appliesWhen": {
+        "expr": "mc.foc_sensor_mode",
+        "in": [
+          2
+        ]
+      },
+      "rationale": "In Hall sensor mode the table must come from a successful hall detection: states 0 and 7 read 255, states 1-6 hold six different angles. Board-specific: never copy from another board.",
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Hall sensor calibration",
+      "plain": "The table that tells the controller where the motor is at low speed. It must come from a successful hall sensor detection on this board.",
+      "procedure": "motorWizard"
+    },
+    {
+      "id": "F.offset_current_0",
+      "source": "vesc_fw",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "foc_offsets_current__0",
+      "kind": "range",
+      "min": "2048 - 620",
+      "max": "2048 + 620",
+      "rationale": "Current sensor offset in ADC counts. Firmware 7.00 throws HIGH_OFFSET_CURRENT_SENSOR when it is more than 620 counts from 2048. Board-specific calibration: never copy from another board.",
+      "setup": "Measure the offsets again with the board lifted and the motor still. If it stays out of range, the current sensor may be faulty.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Current sensor 1 calibration",
+      "plain": "If this is too far off, the controller shows a fault and will not run.",
+      "procedure": "offsets"
+    },
+    {
+      "id": "F.offset_current_1",
+      "source": "vesc_fw",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "foc_offsets_current__1",
+      "kind": "range",
+      "min": "2048 - 620",
+      "max": "2048 + 620",
+      "rationale": "Current sensor offset in ADC counts. Firmware 7.00 throws HIGH_OFFSET_CURRENT_SENSOR when it is more than 620 counts from 2048. Board-specific calibration: never copy from another board.",
+      "setup": "Measure the offsets again with the board lifted and the motor still. If it stays out of range, the current sensor may be faulty.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Current sensor 2 calibration",
+      "plain": "If this is too far off, the controller shows a fault and will not run.",
+      "procedure": "offsets"
+    },
+    {
+      "id": "F.offset_current_2",
+      "source": "vesc_fw",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "mcconf",
+      "field": "foc_offsets_current__2",
+      "kind": "range",
+      "min": "2048 - 620",
+      "max": "2048 + 620",
+      "rationale": "Current sensor offset in ADC counts. Firmware 7.00 throws HIGH_OFFSET_CURRENT_SENSOR when it is more than 620 counts from 2048. Board-specific calibration: never copy from another board.",
+      "setup": "Measure the offsets again with the board lifted and the motor still. If it stays out of range, the current sensor may be faulty.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Current sensor 3 calibration",
+      "plain": "If this is too far off, the controller shows a fault and will not run.",
+      "procedure": "offsets"
+    },
+    {
+      "id": "R.tiltback_hv",
+      "source": "refloat",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "refloat",
+      "field": "tiltback_hv",
+      "kind": "equals",
+      "expected": 4.3,
+      "rationale": "Refloat's default is 4.3 V per cell and the accepted range is 4.25–4.3 (Dado's ADV2 build ships 85 V on 20S = 4.25). Compared per cell and written in the unit this Refloat version uses. It must stay above 4.2 V (a full cell) or pushback starts on every brake after charging.",
+      "display": {
+        "unit": "V/cell"
+      },
+      "fix": "set",
+      "transform": "refloatVoltsPerCell",
+      "acceptMin": 4.25,
+      "acceptMax": 4.3,
+      "group": "ride",
+      "title": "High battery pushback",
+      "plain": "The nose lifts to warn you when braking would overcharge a full battery. Too low, and it fires right after charging."
+    },
+    {
+      "id": "R.tiltback_lv",
+      "source": "refloat",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "refloat",
+      "field": "tiltback_lv",
+      "kind": "equals",
+      "expected": 3,
+      "rationale": "Refloat's default is 3.0 V per cell; up to 3.2 passes. It must stay above the controller's low-battery cutoffs so the rider is warned before power is reduced.",
+      "display": {
+        "unit": "V/cell"
+      },
+      "fix": "set",
+      "transform": "refloatVoltsPerCell",
+      "acceptMin": 3,
+      "acceptMax": 3.2,
+      "group": "ride",
+      "title": "Low battery pushback",
+      "plain": "The nose lifts to warn you the battery is nearly empty, before power is cut."
+    },
+    {
+      "id": "R.voltage_units",
+      "source": "refloat",
+      "enabledByDefault": true,
+      "severity": "error",
+      "target": "refloat",
+      "field": "tiltback_hv/lv units",
+      "kind": "refloatUnits",
+      "fields": [
+        "tiltback_hv",
+        "tiltback_lv"
+      ],
+      "rationale": "Refloat 1.2+ (lukash) treats values under 10 as V/cell; Dado's 1.1.1-adv2 build always reads pack volts. A per-cell value in a pack-volts build means HV pushback is permanently active and LV pushback never fires.",
+      "fix": "none",
+      "group": "ride",
+      "title": "Pushback voltage units",
+      "plain": "Refloat reads these two voltages either per cell or for the whole pack, depending on its version. A value in the wrong unit breaks both pushbacks."
+    },
+    {
+      "id": "R.hertz",
+      "source": "refloat",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "refloat",
+      "field": "hertz",
+      "kind": "range",
+      "min": "board.imuSampleRateHz",
+      "max": "board.imuSampleRateHz",
+      "ifPresent": true,
+      "rationale": "Only in older Refloat versions: the balance loop should run at the motion sensor's rate (Refloat's own description: LSM6DS3 832 Hz, BMI160 800 Hz). Check only.",
+      "display": {
+        "unit": "Hz"
+      },
+      "fix": "none",
+      "group": "ride",
+      "title": "Balance loop speed",
+      "plain": "Should match the board's motion sensor speed."
+    },
+    {
+      "id": "R.fault_moving_fault_disabled",
+      "source": "atom_manual",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "refloat",
+      "field": "fault_moving_fault_disabled",
+      "kind": "equals",
+      "expected": 1,
+      "rationale": "The Atom manual (sections 2 and 4, Deep Dive #5) recommends Disable Moving Faults: the stock pad's steep concave lets stiff or flat soles bridge one sensor zone, which disengages lighter riders at speed. Refloat's own warning applies: it needs correct speed calibration and a tail-heavy board, or the board can ghost. Fault settings are never written by Board Check (neverWrite '^fault_'), so this is check only.",
+      "fix": "none",
+      "group": "safety",
+      "title": "Ignore footpad dropouts while riding (DMF)",
+      "plain": "Keeps the board running if one footpad zone briefly reads empty while you are moving forward. Atom riders turn this on because the stock pad's deep concave can make a sensor zone drop out. Only turn it on if your speed reads positive when riding forward. Change it in Refloat > Faults.",
+      "display": {
+        "labels": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "appliesWhen": {
+        "expr": "board.atomExtras",
+        "in": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "R.tiltback_speed",
+      "source": "refloat",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "refloat",
+      "field": "tiltback_speed",
+      "kind": "note",
+      "atLeast": 1,
+      "rationale": "Refloat 'Speed Threshold' (km/h, 0 = off). Production Atoms ship with 35 km/h, which pushes back well below the duty-cycle limit (around 58% duty per the Atom manual, Deep Dive #3). Shown so a speed pushback is not mistaken for the motor running out of headroom. The rider's choice: Board Check does not change it.",
+      "fix": "none",
+      "group": "ride",
+      "title": "Speed pushback",
+      "plain": "The nose lifts once you pass this speed. It is a set speed limit, not a sign the motor or battery is at its limit. Production Atoms come set to 35 km/h. Set to 0 to turn it off, in Refloat > Pushback.",
+      "display": {
+        "unit": "km/h"
+      }
+    },
+    {
+      "id": "I.imu_sample_rate",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.sample_rate_hz",
+      "kind": "range",
+      "min": "board.imuSampleRateHz",
+      "max": "board.imuSampleRateHz",
+      "rationale": "Float Hub's controller table 'Sample Rate' for this controller (800 Hz for BMI160, 832 Hz for LSM6DS3 motion sensors). App settings: check only.",
+      "display": {
+        "unit": "Hz"
+      },
+      "fix": "none",
+      "group": "calibration",
+      "title": "Motion sensor speed",
+      "plain": "Should match the board's motion sensor."
+    },
+    {
+      "id": "I.imu_gyro_calibrated",
+      "source": "vesc_fw",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.gyro_offsets",
+      "kind": "anyNonZero",
+      "fields": [
+        "imu_conf.gyro_offsets__0",
+        "imu_conf.gyro_offsets__1",
+        "imu_conf.gyro_offsets__2"
+      ],
+      "rationale": "All-zero gyro offsets mean the gyroscope was never calibrated on this board.",
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "fix": "none",
+      "group": "calibration",
+      "title": "Motion sensor calibrated",
+      "plain": "The gyroscope was never calibrated on this board.",
+      "procedure": "imuWizard"
+    },
+    {
+      "id": "I.imu_gyro_offset_0",
+      "source": "imu_datasheet",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.gyro_offsets__0",
+      "kind": "range",
+      "min": -10,
+      "max": 10,
+      "rationale": "Gyro offset (deg/s). The IMUs used here are specified at +/-3 to +/-10 deg/s typical; a larger offset suggests the calibration ran while the board moved. Board-specific: never copy.",
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "display": {
+        "unit": "deg/s"
+      },
+      "fix": "none",
+      "group": "calibration",
+      "title": "Gyroscope calibration (X)",
+      "plain": "Larger than a healthy sensor should need. The calibration may have run while the board moved.",
+      "procedure": "imuWizard"
+    },
+    {
+      "id": "I.imu_gyro_offset_1",
+      "source": "imu_datasheet",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.gyro_offsets__1",
+      "kind": "range",
+      "min": -10,
+      "max": 10,
+      "rationale": "Gyro offset (deg/s). The IMUs used here are specified at +/-3 to +/-10 deg/s typical; a larger offset suggests the calibration ran while the board moved. Board-specific: never copy.",
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "display": {
+        "unit": "deg/s"
+      },
+      "fix": "none",
+      "group": "calibration",
+      "title": "Gyroscope calibration (Y)",
+      "plain": "Larger than a healthy sensor should need. The calibration may have run while the board moved.",
+      "procedure": "imuWizard"
+    },
+    {
+      "id": "I.imu_gyro_offset_2",
+      "source": "imu_datasheet",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.gyro_offsets__2",
+      "kind": "range",
+      "min": -10,
+      "max": 10,
+      "rationale": "Gyro offset (deg/s). The IMUs used here are specified at +/-3 to +/-10 deg/s typical; a larger offset suggests the calibration ran while the board moved. Board-specific: never copy.",
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "display": {
+        "unit": "deg/s"
+      },
+      "fix": "none",
+      "group": "calibration",
+      "title": "Gyroscope calibration (Z)",
+      "plain": "Larger than a healthy sensor should need. The calibration may have run while the board moved.",
+      "procedure": "imuWizard"
+    },
+    {
+      "id": "I.imu_accel_offset_0",
+      "source": "imu_datasheet",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.accel_offsets__0",
+      "kind": "range",
+      "min": -0.15,
+      "max": 0.15,
+      "rationale": "Accelerometer offset (g). Bosch specifies up to +/-150 mg over the BMI160's lifetime; more suggests a bad calibration. Board-specific: never copy.",
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "display": {
+        "unit": "g"
+      },
+      "fix": "none",
+      "group": "calibration",
+      "title": "Accelerometer calibration (X)",
+      "plain": "Larger than a healthy sensor should need.",
+      "procedure": "imuWizard"
+    },
+    {
+      "id": "I.imu_accel_offset_1",
+      "source": "imu_datasheet",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.accel_offsets__1",
+      "kind": "range",
+      "min": -0.15,
+      "max": 0.15,
+      "rationale": "Accelerometer offset (g). Bosch specifies up to +/-150 mg over the BMI160's lifetime; more suggests a bad calibration. Board-specific: never copy.",
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "display": {
+        "unit": "g"
+      },
+      "fix": "none",
+      "group": "calibration",
+      "title": "Accelerometer calibration (Y)",
+      "plain": "Larger than a healthy sensor should need.",
+      "procedure": "imuWizard"
+    },
+    {
+      "id": "I.imu_accel_offset_2",
+      "source": "imu_datasheet",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "appconf",
+      "field": "imu_conf.accel_offsets__2",
+      "kind": "range",
+      "min": -0.15,
+      "max": 0.15,
+      "rationale": "Accelerometer offset (g). Bosch specifies up to +/-150 mg over the BMI160's lifetime; more suggests a bad calibration. Board-specific: never copy.",
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "display": {
+        "unit": "g"
+      },
+      "fix": "none",
+      "group": "calibration",
+      "title": "Accelerometer calibration (Z)",
+      "plain": "Larger than a healthy sensor should need.",
+      "procedure": "imuWizard"
+    },
+    {
+      "id": "A.l_temp_fet_start",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_temp_fet_start",
+      "kind": "equals",
+      "expected": 70,
+      "limit": "max",
+      "fix": "set",
+      "group": "safety",
+      "title": "Controller heat: start limiting",
+      "plain": "When the controller gets this hot, power is reduced gradually to let it cool. Lower is more protective.",
+      "rationale": "Float Hub 'Controller Cutoff Start: 70 °C'. A lower value is more conservative and passes. It must stay below the controller heat cutoff.",
+      "display": {
+        "unit": "C"
+      }
+    },
+    {
+      "id": "X.l_temp_fet_end",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_temp_fet_end",
+      "kind": "equals",
+      "expected": 80,
+      "rationale": "Float Hub 'Controller Cutoff End: 80 °C'. A lower value is more conservative and passes.",
+      "display": {
+        "unit": "C"
+      },
+      "fix": "set",
+      "group": "safety",
+      "title": "Controller heat cutoff",
+      "plain": "At this temperature the controller stops giving power to protect itself. Lower is more protective.",
+      "limit": "max"
+    },
+    {
+      "id": "X.l_temp_motor_start",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_temp_motor_start",
+      "kind": "equals",
+      "expected": 80,
+      "rationale": "Float Hub 'Motor Cutoff Start: 80 °C'. A lower value is more conservative and passes.",
+      "display": {
+        "unit": "C"
+      },
+      "fix": "set",
+      "group": "safety",
+      "title": "Motor heat: start limiting",
+      "plain": "When the motor gets this hot, power is reduced gradually. Only works if the motor has a temperature sensor.",
+      "limit": "max"
+    },
+    {
+      "id": "X.l_temp_motor_end",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_temp_motor_end",
+      "kind": "equals",
+      "expected": 90,
+      "rationale": "Float Hub 'Motor Cutoff End: 90 °C'. A lower value is more conservative and passes.",
+      "display": {
+        "unit": "C"
+      },
+      "fix": "set",
+      "group": "safety",
+      "title": "Motor heat cutoff",
+      "plain": "At this motor temperature power stops completely. Only works if the motor has a temperature sensor.",
+      "limit": "max"
+    },
+    {
+      "id": "X.foc_fw_duty_start",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_fw_duty_start",
+      "kind": "equals",
+      "expected": 0.6,
+      "rationale": "Float Hub's setup uses 60%. Accepted range 50–90%: the VESC firmware default is 90% and the pev.dev configuration guide uses 50%. Outside that range, the nearer end is suggested.",
+      "fix": "set",
+      "group": "motor",
+      "title": "Top-end boost start",
+      "plain": "At what share of top speed the top-end boost starts. This changes how the board feels, not its safety, so anything from 50% to 90% passes.",
+      "display": {
+        "percent": true
+      },
+      "acceptMin": 0.5,
+      "acceptMax": 0.9,
+      "fixTo": "nearest"
+    },
+    {
+      "id": "X.foc_fw_ramp_time",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_fw_ramp_time",
+      "kind": "equals",
+      "expected": 0.3,
+      "rationale": "Float Hub's setup uses 300 ms; the pev.dev configuration guide gives 300–800 ms. Outside that range, the nearer end is suggested.",
+      "display": {
+        "unit": "ms",
+        "scale": 1000
+      },
+      "fix": "set",
+      "group": "motor",
+      "title": "Top-end boost ramp",
+      "plain": "How smoothly the top-end boost comes in. This changes feel, not safety, so 300 to 800 ms passes.",
+      "acceptMin": 0.3,
+      "acceptMax": 0.8,
+      "fixTo": "nearest"
+    },
+    {
+      "id": "X.foc_f_zv",
+      "source": "floathub",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "mcconf",
+      "field": "foc_f_zv",
+      "kind": "range",
+      "min": "board.zeroVectorHz",
+      "max": "board.zeroVectorHz",
+      "rationale": "Float Hub 'Zero Vector Frequency': 28 kHz, ADV2 25 kHz, JetFleet 30 kHz. Affects controller heat and motor noise. Check only.",
+      "display": {
+        "scale": 0.001,
+        "unit": "kHz"
+      },
+      "fix": "none",
+      "group": "motor",
+      "title": "Switching frequency",
+      "plain": "How fast the controller switches its power transistors. Float Hub's setup uses the value shown. Board Check does not change it."
+    },
+    {
+      "id": "C.low_voltage_order",
+      "source": "consistency",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "cross",
+      "field": "LV chain",
+      "kind": "chain",
+      "order": "desc",
+      "chain": [
+        {
+          "label": "Refloat LV tiltback",
+          "expr": "rfv.tiltback_lv"
+        },
+        {
+          "label": "l_battery_cut_start",
+          "expr": "mc.l_battery_cut_start"
+        },
+        {
+          "label": "l_battery_cut_end",
+          "expr": "mc.l_battery_cut_end"
+        }
+      ],
+      "rationale": "Checks Refloat's low-battery pushback against the controller's low-battery cutoffs. An unannounced power cut can cause a nosedive.",
+      "fix": "none",
+      "group": "safety",
+      "title": "Low battery warning comes first",
+      "plain": "As the battery runs down, the nose should lift to warn you before the controller reduces power."
+    },
+    {
+      "id": "C.high_voltage_order",
+      "source": "consistency",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "cross",
+      "field": "HV chain",
+      "kind": "chain",
+      "order": "asc",
+      "disabledAtOrAbove": 1000,
+      "chain": [
+        {
+          "label": "Full charge (4.2 V x cells)",
+          "expr": "4.2 * pack.cells"
+        },
+        {
+          "label": "Refloat HV tiltback",
+          "expr": "rfv.tiltback_hv"
+        },
+        {
+          "label": "l_battery_regen_cut_start",
+          "expr": "mc.l_battery_regen_cut_start"
+        },
+        {
+          "label": "l_battery_regen_cut_end",
+          "expr": "mc.l_battery_regen_cut_end"
+        },
+        {
+          "label": "l_max_vin",
+          "expr": "mc.l_max_vin"
+        }
+      ],
+      "rationale": "Checks Refloat's high-battery pushback against the controller's regen and over-voltage limits. A regen cutoff at 1000 V or more means 'off' and is skipped.",
+      "fix": "none",
+      "group": "safety",
+      "title": "High battery warning comes first",
+      "plain": "On a full battery, the nose should lift to warn you before braking is limited or the motor is cut."
+    },
+    {
+      "id": "I.fault_pitch",
+      "source": "observation",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "refloat",
+      "field": "fault_pitch",
+      "kind": "note",
+      "atLeast": 80,
+      "rationale": "Refloat default 60° (allowed 45–90°). Shown because the value is far from the default. Board Check does not change it.",
+      "display": {
+        "unit": "deg"
+      },
+      "fix": "none",
+      "group": "safety",
+      "title": "Tip-over cutoff (nose/tail)",
+      "plain": "The board shuts off if it tilts nose or tail past this angle. Refloat's default is 60°; a wider angle keeps the motor running in steeper tilts, for example after a fall."
+    },
+    {
+      "id": "I.fault_roll",
+      "source": "observation",
+      "enabledByDefault": true,
+      "severity": "info",
+      "target": "refloat",
+      "field": "fault_roll",
+      "kind": "note",
+      "atLeast": 80,
+      "rationale": "Refloat default 60°. Shown because the value is far from the default. Board Check does not change it.",
+      "display": {
+        "unit": "deg"
+      },
+      "fix": "none",
+      "group": "safety",
+      "title": "Tip-over cutoff (sideways)",
+      "plain": "The board shuts off if it tilts sideways past this angle. Refloat's default is 60°."
+    }
+  ],
+  "boardUnique": [
+    {
+      "target": "mcconf",
+      "label": "Motor detection results",
+      "patterns": [
+        "^foc_motor_(r|l|flux_linkage|ld_lq_diff)$",
+        "^foc_observer_gain$",
+        "^foc_current_k[pi]$",
+        "^foc_temp_comp_base_temp$"
+      ],
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "procedure": "motorWizard"
+    },
+    {
+      "target": "mcconf",
+      "label": "Hall sensor table",
+      "patterns": [
+        "^foc_hall_table__"
+      ],
+      "setup": "Redo the motor setup with the board lifted and the wheel free to spin. It measures the motor and the hall sensors and recalculates the motor tuning.",
+      "procedure": "motorWizard"
+    },
+    {
+      "target": "mcconf",
+      "label": "Current/voltage sensor offsets",
+      "patterns": [
+        "^foc_offsets_(current|voltage)"
+      ],
+      "setup": "Measure the offsets again with the board lifted and the motor still. If it stays out of range, the current sensor may be faulty.",
+      "procedure": "offsets"
+    },
+    {
+      "target": "mcconf",
+      "label": "Motor direction",
+      "patterns": [
+        "^m_invert_direction$"
+      ],
+      "setup": "Set by the motor setup for this motor's wiring.",
+      "procedure": "motorWizard"
+    },
+    {
+      "target": "appconf",
+      "label": "IMU calibration",
+      "patterns": [
+        "^imu_conf\\.(accel_offsets|gyro_offsets)__",
+        "^imu_conf\\.rot_(roll|pitch|yaw)$"
+      ],
+      "setup": "Redo the motion sensor calibration with the board still and level.",
+      "procedure": "imuWizard"
+    },
+    {
+      "target": "appconf",
+      "label": "CAN bus ID",
+      "patterns": [
+        "^controller_id$"
+      ],
+      "setup": "Unique per controller on a CAN bus. Leave as is."
+    },
+    {
+      "target": "refloat",
+      "label": "Footpad sensor thresholds",
+      "patterns": [
+        "^fault_adc[12]$"
+      ],
+      "setup": "Check against this board's footpad readings (Refloat shows live ADC values); idle must sit well below the threshold."
+    }
+  ]
+}

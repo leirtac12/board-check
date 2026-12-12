@@ -1,0 +1,143 @@
+== Floatwheel Atom config audit ==
+Source:  offline: fixtures/atom_motor.xml + fixtures/atom_refloat.xml
+Profile: Floatwheel Atom; BabyCore motor (max 95 A); controller rated 180 A; pack 22S1P Reliance RS50 (60 A/cell, 5 Ah); tire 240 mm
+Configs: motor yes, Refloat Refloat 1.3.0 / 1.3.1 (lukash/refloat), app/IMU no
+
+Summary: 2 error, 7 warn, 4 info; 9 change(s) proposed; 1 check(s) need the connected board.
+
+-- Proposed changes (enabled rules) --
+field                      current  new      source    rule
+-------------------------  -------  -------  --------  ---------------------------
+l_in_current_max           70 A     60 A     floathub  A.l_in_current_max
+l_in_current_min           -50 A    -35 A    floathub  A.l_in_current_min
+l_current_max              100 A    95 A     floathub  A.l_current_max
+l_current_min              -100 A   -95 A    floathub  A.l_current_min
+l_abs_current_max          150 A    142.5 A  floathub  A.l_abs_current_max
+l_erpm_start               0.1      0.9      floathub  A.l_erpm_start
+foc_short_ls_on_zero_duty  0        1        floathub  A.foc_short_ls_on_zero_duty
+foc_temp_comp              0        1        floathub  A.foc_temp_comp
+si_wheel_diameter          0.254 m  0.24 m   floathub  A.si_wheel_diameter
+
+-- Findings --
+[ERROR] FIX     l_in_current_max = 70 A  (expected 60 A or less)  [A.l_in_current_max]
+        Battery discharge limit = cell discharge max (Float Hub cell table) x P, capped at 90 A. Above this the cells are pushed past their rating.
+[ERROR] FIX     l_in_current_min = -50 A  (expected -35 A or gentler)  [A.l_in_current_min]
+        Battery regen (charging) limit: -(cell max x P), capped at 35 A for 1P, 45 A for 2P, 20 A x P for 3P+ (Float Hub).
+[WARN ] FIX     l_current_max = 100 A  (expected 95 A or less)  [A.l_current_max]
+        Motor current max = the motor's current max from Float Hub's motor table (BabyCore 95 A, CannonCore V3 180 A). If 150% of that exceeds the controller rating, Float Hub scales it to rating / 1.5.
+[WARN ] FIX     l_current_min = -100 A  (expected -95 A or gentler)  [A.l_current_min]
+        Motor braking current mirrors motor current max (same Float Hub scaling).
+[WARN ] FIX     l_abs_current_max = 150 A  (expected 142.5 A)  [A.l_abs_current_max]
+        Absolute current fault = 150% of motor current max, capped at the controller rating (Atom 180 A, ADV2 225 A early batch / 270 A April '25+).
+[WARN ] FIX     l_erpm_start = 0.1  (expected 0.9)  [A.l_erpm_start]
+        'ERPM Limit Start: 90%' is listed by Float Hub as an Atom override. The motor starts easing off current at 90% of the speed limit.
+[WARN ] FIX     foc_short_ls_on_zero_duty = 0  (expected 1)  [A.foc_short_ls_on_zero_duty]
+        Listed by Float Hub as an Atom override. More holding/braking torque at standstill (stops the board rolling downhill).
+[WARN ] FIX     foc_temp_comp = 0  (expected 1)  [A.foc_temp_comp]
+        Compensates motor resistance for temperature so the observer stays accurate at low speed as the motor heats up. Float Hub forces it on for all Floatwheel controllers.
+[WARN ] FIX     si_wheel_diameter = 0.254 m  (expected 0.24 m)  [A.si_wheel_diameter]
+        Wheel diameter in metres (Float Hub default tire: Atom 240 mm, ADV/ADV2 290 mm). Wrong values skew speed and distance.
+[INFO ] CAUTION foc_motor_l = 289.82 uH  (expected 290.00 uH .. 350.00 uH)  [A.motor_l]
+        Detected inductance must fall in this motor's range (Float Hub motor table, with caution margin). Never hand-edit.
+        -> Setup to run: Run the FOC motor setup wizard in VESC Tool (board lifted, wheel free to spin). It re-detects resistance, inductance, flux linkage, hall sensors and direction, and recalculates the current-controller gains.
+[INFO ] CHECK   foc_observer_type = 2 (Ortega Lambda Comp)  (expected 3 (MXLemming Lambda Comp))  [A.foc_observer_type]
+        Float Hub observer default: MXLemming Lambda Comp for BabyCore and CannonCore V3, Ortega Lambda Comp for others. Community guides differ, so this is information, not an error. Never written.
+[INFO ] CHECK   foc_sat_comp_mode = 3 (Lambda and Factor)  (expected 0 (Disabled))  [A.foc_sat_comp_mode]
+        Float Hub default: saturation compensation Disabled for BabyCore and CannonCore V3, Lambda for others. Never written.
+[INFO ] CHECK   foc_offsets_cal_mode = 1  (expected bit 0 clear)  [A.calibrate_on_boot]
+        'Calibrate on Boot: Off'. With it on, boot is slower and calibration fails if a fault is active at boot. Offset-related: check only.
+[INFO ] CHECK   bms.type = 1 (VESC BMS)  (expected 0 (None))  [A.bms_type]
+        BMS type should match the hardware: ADV2 has a smart BMS on CAN (Floatwheel), the Atom's BMS is charge-only. On the Atom a 'VESC BMS' setting is harmless while BMS limit mode is 0. Check only.
+[INFO ] NOTE    fault_pitch = 80 deg  (expected noted at >= 80)  [I.fault_pitch]
+        Pitch fault angle is much wider than Refloat's default of 60 deg (allowed 45-90). This fault helps stop a runaway board with a stuck sensor. Info only, never auto-fixed.
+[INFO ] NOTE    fault_roll = 80 deg  (expected noted at >= 80)  [I.fault_roll]
+        Roll fault angle is much wider than Refloat's default of 60 deg. Info only, never auto-fixed.
+
+-- Needs the connected board (phase 2) --
+l_max_vin: needs device.hwVinMax from the connected controller. Over-voltage fault threshold. Float Hub: Atom '99 V or firmware max', other Floatwheel controllers 96 V. The firmware clamps it to the controller's hardware limit (95 V in the ADV-family hwconf in VESC firmware), so the connected controller decides.
+
+-- Consistency --
+C.low_voltage_order
+  Refloat LV tiltback                          66 V
+  l_battery_cut_start                          59.4 V
+  l_battery_cut_end                            55 V
+  current config:  OK - order is correct
+  after changes:   OK - order is correct
+C.high_voltage_order
+  Full charge (4.2 V x cells)                  92.4 V
+  Refloat HV tiltback                          94.6 V
+  l_battery_regen_cut_start                    1000 V  (feature off, skipped)
+  l_battery_regen_cut_end                      1100 V  (feature off, skipped)
+  l_max_vin                                    95 V
+  current config:  OK - order is correct
+  after changes:   OK - order is correct
+
+-- Board-specific values (belong to this board only; never copy them to or from another board) --
+Motor detection results: foc_current_kp=0.289818, foc_current_ki=151.838, foc_motor_l=0.000289818, foc_motor_ld_lq_diff=0.0000764719, foc_motor_r=0.151838, foc_motor_flux_linkage=0.0297542, foc_observer_gain=550000, foc_temp_comp_base_temp=32.34
+        If wrong: Run the FOC motor setup wizard in VESC Tool (board lifted, wheel free to spin). It re-detects resistance, inductance, flux linkage, hall sensors and direction, and recalculates the current-controller gains.
+Hall sensor table: foc_hall_table__0=255, foc_hall_table__1=199, foc_hall_table__2=66, foc_hall_table__3=33, foc_hall_table__4=133, foc_hall_table__5=166, foc_hall_table__6=100, foc_hall_table__7=255
+        If wrong: Run hall sensor detection (part of the FOC motor setup wizard), board lifted.
+Current/voltage sensor offsets: foc_offsets_current__0=2032.08, foc_offsets_current__1=2031.91, foc_offsets_current__2=2032.56, foc_offsets_voltage__0=-0.0024, foc_offsets_voltage__1=0.001, foc_offsets_voltage__2=0.0013, foc_offsets_voltage_undriven__0=0, foc_offsets_voltage_undriven__1=0, foc_offsets_voltage_undriven__2=0
+        If wrong: Re-run offset calibration in VESC Tool's FOC settings with the board lifted and the motor still.
+Motor direction: m_invert_direction=0
+        If wrong: Set by the FOC motor setup wizard for this motor's wiring.
+Footpad sensor thresholds: fault_adc1=1.8, fault_adc2=1.8
+        If wrong: Check against this board's footpad readings (Refloat shows live ADC values); idle must sit well below the threshold.
+
+-- Optional rules (off by default) that would change something --
+X.l_temp_fet_end               l_temp_fet_end 85 C -> 80 C or less
+        'Controller Cutoff End: 80 C'. Atom ships with the ADV firmware default of 85 C. Lower is more conservative.
+X.l_temp_motor_start           l_temp_motor_start 85 C -> 80 C or less
+        'Motor Cutoff Start: 80 C'. Only matters if the motor has a temperature sensor configured.
+X.l_temp_motor_end             l_temp_motor_end 100 C -> 90 C or less
+        'Motor Cutoff End: 90 C'.
+X.foc_f_zv                     foc_f_zv 26 kHz -> 28 kHz
+        Float Hub zero vector frequency: 25 kHz for ADV2, 28 kHz otherwise. The ADV-family firmware default is 26 kHz. Switching frequency affects controller heat; check only.
+B.l_battery_regen_cut_start    l_battery_regen_cut_start 1000 V -> 90 V
+        Start limiting regen at 90 V. NOT RECOMMENDED: a full 22S pack is 92.4 V, so braking would already be weakened on a fresh charge. Kept only because it was in the original spec.
+B.l_battery_regen_cut_end      l_battery_regen_cut_end 1100 V -> 93 V
+        Regen fully cut at 93 V. NOT RECOMMENDED, see the regen cut start rule.
+B.tiltback_hv                  tiltback_hv 4.3 V/cell -> 4.2 V/cell
+        HV tiltback at 4.2 V/cell. NOT RECOMMENDED: 4.2 V/cell is exactly full charge, so pushback would trigger on almost any braking right after charging. Refloat recommends 4.3.
+B.margin.l_battery_cut_start   l_battery_cut_start 59.4 V -> 63.8 V
+        Extra low-voltage margin: start limiting at 2.9 V/cell (63.8 V on 22S). Gentler on the cells, costs a little range. Still below the 3.0 V/cell Refloat LV tiltback.
+B.margin.l_battery_cut_end     l_battery_cut_end 55 V -> 59.4 V
+        Extra low-voltage margin: full cut at 2.7 V/cell (59.4 V on 22S).
+
+-- Passing checks (27) --
+si_battery_cells = 22
+si_battery_ah = 5 Ah
+l_battery_cut_start = 59.4 V
+l_battery_cut_end = 55 V
+l_min_vin = 18 V
+foc_fw_current_max = 15 A
+bms.limit_mode = 0
+l_temp_accel_dec = 0
+foc_fw_q_current_factor = 0.02
+m_fault_stop_time_ms = 50 ms
+si_gear_ratio = 1
+foc_motor_r = 151.84 mOhm
+foc_motor_flux_linkage = 29.75 mWb
+si_motor_poles = 30
+foc_current_kp = 0.289818
+foc_current_ki = 151.838
+foc_hall_interp_erpm = 250
+foc_sl_erpm_start = 3600
+foc_hall_table: valid [255, 199, 66, 33, 133, 166, 100, 255]
+foc_offsets_current__0 = 2032.08
+foc_offsets_current__1 = 2031.91
+foc_offsets_current__2 = 2032.56
+tiltback_hv = 4.3 V/cell
+tiltback_lv = 3 V/cell
+tiltback_hv/lv units: Refloat 1.3.0 / 1.3.1 (lukash/refloat) accepts V/cell or pack volts
+foc_fw_duty_start = 0.7
+foc_fw_ramp_time = 500 ms
+
+-- Sources --
+floathub: Float Hub docs v0.33.3 (last updated 10/26/26), https://pev.dev/t/float-hub-documentation/2406. Community suggested values, not manufacturer specs.
+floathub_extra: Float Hub docs v0.33.3: values found during research that were not in the original spec. Off by default.
+refloat: Refloat parameter descriptions and code: github.com/lukash/refloat v1.3.1, and Dado's ADV2 build github.com/surfdado/refloat branch adv2_bms (1.1.1-adv2)
+vesc_fw: VESC firmware 7.00 source (github.com/vedderb/bldc release_7_00): hwconf, mc_interface.c, mcpwm_foc.c
+opinion: Rider-proposed values (since removed). Off by default.
+consistency: Cross-field consistency check
+observation: Audit observation

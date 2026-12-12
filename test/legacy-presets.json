@@ -1,0 +1,164 @@
+{
+ "atom": {
+  "pack": {
+   "cells": 22,
+   "parallel": 1,
+   "capacityAh": 5,
+   "cellMaxDischargeA": 60,
+   "regenCapA": 35,
+   "cellName": "Reliance RS50",
+   "cellCutStartV": 2.7,
+   "cellCutEndV": 2.5,
+   "batteryCurrentCapA": 90
+  },
+  "board": {
+   "id": "atom",
+   "name": "Floatwheel Atom",
+   "tireDiameterMm": 254,
+   "motorName": "BabyCore",
+   "motorPoles": 30,
+   "motorMaxA": 95,
+   "controllerRatedA": 180,
+   "vinMax": 99,
+   "vinMin": 18,
+   "imuSampleRateHz": 800,
+   "hasCanBms": 0,
+   "zeroVectorHz": 28000
+  },
+  "motor": {
+   "rMinMilliOhm": 125,
+   "rMaxMilliOhm": 165,
+   "rMarginMilliOhm": 20,
+   "lMinMicroH": 290,
+   "lMaxMicroH": 350,
+   "lMarginMicroH": 20,
+   "fluxMinMilliWb": 25,
+   "fluxMaxMilliWb": 31,
+   "fluxMarginMilliWb": 2,
+   "observerType": 3,
+   "satCompMode": 0
+  },
+  "device": {}
+ },
+ "adv1": {
+  "pack": {
+   "cells": 20,
+   "parallel": 2,
+   "cellMaxDischargeA": 40,
+   "regenCapA": 45,
+   "cellName": "LR2170LA / DG40",
+   "cellCutStartV": 2.7,
+   "cellCutEndV": 2.5,
+   "batteryCurrentCapA": 90
+  },
+  "board": {
+   "id": "adv1",
+   "name": "Floatwheel ADV",
+   "tireDiameterMm": 290,
+   "motorName": "CannonCore V2",
+   "motorPoles": 30,
+   "motorMaxA": 160,
+   "controllerRatedA": 180,
+   "vinMax": 96,
+   "vinMin": 18,
+   "imuSampleRateHz": 800,
+   "zeroVectorHz": 28000
+  },
+  "motor": {
+   "rMinMilliOhm": 65,
+   "rMaxMilliOhm": 85,
+   "rMarginMilliOhm": 10,
+   "lMinMicroH": 130,
+   "lMaxMicroH": 156,
+   "lMarginMicroH": 10,
+   "fluxMinMilliWb": 29,
+   "fluxMaxMilliWb": 31,
+   "fluxMarginMilliWb": 2.5,
+   "observerType": 2,
+   "satCompMode": 2
+  },
+  "device": {}
+ },
+ "adv2-early": {
+  "pack": {
+   "cells": 20,
+   "parallel": 2,
+   "capacityAh": 5,
+   "cellMaxDischargeA": 35,
+   "regenCapA": 45,
+   "cellName": "Samsung 50S",
+   "cellCutStartV": 2.7,
+   "cellCutEndV": 2.5,
+   "batteryCurrentCapA": 90
+  },
+  "board": {
+   "tireDiameterMm": 290,
+   "motorName": "CannonCore V3",
+   "motorPoles": 30,
+   "motorMaxA": 180,
+   "vinMax": 96,
+   "vinMin": 18,
+   "imuSampleRateHz": 832,
+   "hasCanBms": 1,
+   "zeroVectorHz": 25000,
+   "id": "adv2-early",
+   "name": "Floatwheel ADV2 (early batch)",
+   "controllerRatedA": 225
+  },
+  "motor": {
+   "rMinMilliOhm": 55,
+   "rMaxMilliOhm": 75,
+   "rMarginMilliOhm": 10,
+   "lMinMicroH": 75,
+   "lMaxMicroH": 105,
+   "lMarginMicroH": 10,
+   "fluxMinMilliWb": 24.5,
+   "fluxMaxMilliWb": 27,
+   "fluxMarginMilliWb": 2,
+   "observerType": 3,
+   "satCompMode": 0
+  },
+  "device": {}
+ },
+ "adv2": {
+  "pack": {
+   "cells": 20,
+   "parallel": 2,
+   "capacityAh": 5,
+   "cellMaxDischargeA": 35,
+   "regenCapA": 45,
+   "cellName": "Samsung 50S",
+   "cellCutStartV": 2.7,
+   "cellCutEndV": 2.5,
+   "batteryCurrentCapA": 90
+  },
+  "board": {
+   "tireDiameterMm": 290,
+   "motorName": "CannonCore V3",
+   "motorPoles": 30,
+   "motorMaxA": 180,
+   "vinMax": 96,
+   "vinMin": 18,
+   "imuSampleRateHz": 832,
+   "hasCanBms": 1,
+   "zeroVectorHz": 25000,
+   "id": "adv2",
+   "name": "Floatwheel ADV2 (April '25+)",
+   "controllerRatedA": 270
+  },
+  "motor": {
+   "rMinMilliOhm": 55,
+   "rMaxMilliOhm": 75,
+   "rMarginMilliOhm": 10,
+   "lMinMicroH": 75,
+   "lMaxMicroH": 105,
+   "lMarginMicroH": 10,
+   "fluxMinMilliWb": 24.5,
+   "fluxMaxMilliWb": 27,
+   "fluxMarginMilliWb": 2,
+   "observerType": 3,
+   "satCompMode": 0
+  },
+  "device": {}
+ }
+}

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Board Check"
+  description="Check and safely fix the VESC and Refloat settings of a VESC onewheel (Floatwheel, Thor, Ennoid, conversion kits and more), right from your phone. Free, no account needed."
+>
+  <main id="app" aria-live="polite">
+    <noscript><p class="card">Board Check needs JavaScript to talk to your board over Bluetooth.</p></noscript>
+  </main>
+
+  <div id="sheet-host"></div>
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+  <script>
+    import '../web/app.ts';
+  </script>
+</Base>
