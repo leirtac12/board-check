@@ -1304,6 +1304,21 @@
       "plain": "As the battery runs down, the nose should lift to warn you before the controller reduces power."
     },
     {
+      "id": "C.regen_headroom",
+      "source": "consistency",
+      "enabledByDefault": true,
+      "severity": "warn",
+      "target": "mcconf",
+      "field": "l_max_vin",
+      "kind": "regenHeadroom",
+      "appliesWhen": { "expr": "pack.cells", "in": [22] },
+      "fix": "none",
+      "group": "safety",
+      "title": "Limited braking headroom near full charge",
+      "plain": "Regenerative braking raises battery voltage. Near full charge, this can trigger a motor cutoff and cause a fall. Avoid starting a downhill ride with a full battery.",
+      "rationale": "A full 22S pack at 4.2 V per cell reaches 92.4 V. The 95 V cutoff already matches the controller’s standard firmware limit. Board Check does not recommend raising it."
+    },
+    {
       "id": "C.high_voltage_order",
       "source": "consistency",
       "enabledByDefault": true,

@@ -99,6 +99,24 @@ describe('audit of the attached fixtures (default profile)', () => {
     expect(r.findings.find((x) => x.rule.id === 'A.l_max_vin')!.status).toBe('ok');
   });
 
+  it('warns separately about 22S braking headroom without a voltage fix', () => {
+    const r = audit({ profile: mergeProfile({ device: { hwVinMax: 95 } }), refloat: null });
+    const warning = r.findings.find((f) => f.rule.id === 'C.regen_headroom')!;
+    expect(warning).toMatchObject({ enabled: true, status: 'fail', rule: { severity: 'warn' } });
+    expect(warning.fix).toBeUndefined();
+    expect(r.fixes.some((f) => f.field === 'l_max_vin')).toBe(false);
+  });
+
+  it.each([
+    [20, 95, 95], [22, 99, 95], [22, undefined, 95], [22, 95, 94],
+  ])('skips the advisory for %sS, ceiling %s, cutoff %s', (cells, hwVinMax, cutoff) => {
+    const r = audit({
+      profile: mergeProfile({ pack: { cells }, device: { hwVinMax } }),
+      mcconf: { ...cfg.mcconf!, l_max_vin: cutoff },
+    });
+    expect(r.findings.find((f) => f.rule.id === 'C.regen_headroom')!.status).toBe('not-applicable');
+  });
+
   it('flags motor detection: L is just under range (caution), R and flux are fine, never fixed', () => {
     const f = Object.fromEntries(audit().findings.map((x) => [x.rule.id, x]));
     expect(f['A.motor_l']!.status).toBe('caution');

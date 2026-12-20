@@ -4,7 +4,7 @@ export type Severity = 'error' | 'warn' | 'info';
 /** Configs the tool can read. Only mcconf and refloat can ever be written. */
 export type ConfigTarget = 'mcconf' | 'refloat' | 'appconf';
 export type WritableTarget = 'mcconf' | 'refloat';
-export type RuleKind = 'equals' | 'range' | 'bitClear' | 'chain' | 'note' | 'hallTable' | 'anyNonZero' | 'refloatUnits';
+export type RuleKind = 'equals' | 'range' | 'bitClear' | 'chain' | 'note' | 'regenHeadroom' | 'hallTable' | 'anyNonZero' | 'refloatUnits';
 
 export interface ChainLink {
   label: string;

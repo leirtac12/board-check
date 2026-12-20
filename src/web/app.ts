@@ -958,6 +958,7 @@ const PRIORITY = {
 } as const;
 
 function sevTag(f: Finding) {
+  if (f.rule.kind === 'regenHeadroom') return '<span class="tag warn">Warning</span>';
   return PRIORITY[f.rule.severity].tag;
 }
 
@@ -969,7 +970,7 @@ function sourceLine(f: Finding) {
 
 /** Where the setting is in VESC Tool, on a computer and in the phone app. */
 function whereBlock(f: Finding, lead: string) {
-  if (f.rule.kind === 'chain' || f.rule.kind === 'refloatUnits') return '';
+  if (f.rule.kind === 'regenHeadroom' || f.rule.kind === 'chain' || f.rule.kind === 'refloatUnits') return '';
   const target = f.rule.target as 'mcconf' | 'appconf' | 'refloat';
   const field = f.rule.kind === 'anyNonZero' || f.rule.kind === 'hallTable' ? `${f.rule.field}__0` : f.rule.field;
   const loc = locateSetting(target, field, {
@@ -1234,8 +1235,9 @@ function viewResults() {
   // 3. Different from the documented setup, but not a problem.
   const fixes = on.filter((f) => f.fix).sort(byPriority);
   // A "caution" is within the source's own margin (Float Hub's yellow warning): information, not a to-do.
-  const manual = on.filter((f) => !f.fix && problem(f) && f.status !== 'caution' && f.rule.severity !== 'info').sort(byPriority);
-  const info = on.filter((f) => !f.fix && !manual.includes(f) && (problem(f) || f.status === 'note'));
+  const advisories = on.filter((f) => f.rule.kind === 'regenHeadroom' && problem(f));
+  const manual = on.filter((f) => !advisories.includes(f) && !f.fix && problem(f) && f.status !== 'caution' && f.rule.severity !== 'info').sort(byPriority);
+  const info = on.filter((f) => !f.fix && !manual.includes(f) && !advisories.includes(f) && (problem(f) || f.status === 'note'));
   const good = on.filter((f) => f.status === 'ok' && f.rule.kind !== 'chain');
   const nSel = selectedFixes().length;
   const files = S.source === 'files';
@@ -1280,6 +1282,7 @@ function viewResults() {
   ${viewBoardCard()}
   ${viewCarry()}
   ${summary}
+  ${advisories.map(manualCard).join('')}
   ${group('Changes Board Check can make', files ? 'Connect to your board to apply these. Opened from files, nothing can be written.' : 'Ticked changes are written to the board when you press <b>Review and apply</b>. Untick any you want to leave as they are.', fixBody, 'fix')}
   ${manual.length ? group('To do in VESC Tool', 'Board Check never writes these. Each one says what to do and where to find it.', manual.map(manualCard).join(''), 'manual') : '<span id="manual"></span>'}
   ${info.length ? group('For your information', 'Different from the documented setup, but not a problem. Board Check doesn’t change these.', info.map(infoCard).join('')) : ''}

@@ -85,6 +85,7 @@ export function validateRuleSet(rs: RuleSet, wl: Whitelist = WHITELIST): void {
       case 'chain':
         if (!r.chain || r.chain.length < 2 || !r.order) problems.push(`${r.id}: chain needs >=2 links and order`);
         break;
+      case 'regenHeadroom':
       case 'hallTable':
         break;
       case 'anyNonZero':
@@ -246,6 +247,12 @@ function evalRule(rule: Rule, enabled: boolean, rs: RuleSet, v: Values): Finding
     }
 
     switch (rule.kind) {
+      case 'regenHeadroom':
+        // A matching firmware limit can still leave little room for braking.
+        if (v.prof['device.hwVinMax'] !== 95 || current !== 95) {
+          return { ...base, status: 'not-applicable', message: 'requires a known 95 V ceiling and cutoff' };
+        }
+        return { ...base, status: 'fail', message: 'Full charge is 92.4 V, just 2.6 V below the 95 V cutoff.' };
       case 'equals': {
         let expected = rule.expectedLookup ? lookup(rs, rule.expectedLookup, resolve) : evaluate(rule.expected!, resolve);
         const lo = rule.acceptMin !== undefined ? evaluate(rule.acceptMin, resolve) : undefined;
