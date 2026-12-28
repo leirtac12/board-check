@@ -4,10 +4,12 @@ import appconf_6_05 from './appconf-6.05.json';
 import appconf_6_06 from './appconf-6.06.json';
 import appconf_7_00 from './appconf-7.00.json';
 import appconf_7_01 from './appconf-7.01.json';
+import appconf_8_00 from './appconf-8.00.json';
 import mcconf_6_05 from './mcconf-6.05.json';
 import mcconf_6_06 from './mcconf-6.06.json';
 import mcconf_7_00 from './mcconf-7.00.json';
 import mcconf_7_01 from './mcconf-7.01.json';
+import mcconf_8_00 from './mcconf-8.00.json';
 
-export const MCCONF_DEFS = [mcconf_6_05, mcconf_6_06, mcconf_7_00, mcconf_7_01] as unknown as ConfigDefs[];
-export const APPCONF_DEFS = [appconf_6_05, appconf_6_06, appconf_7_00, appconf_7_01] as unknown as ConfigDefs[];
+export const MCCONF_DEFS = [mcconf_6_05, mcconf_6_06, mcconf_7_00, mcconf_7_01, mcconf_8_00] as unknown as ConfigDefs[];
+export const APPCONF_DEFS = [appconf_6_05, appconf_6_06, appconf_7_00, appconf_7_01, appconf_8_00] as unknown as ConfigDefs[];

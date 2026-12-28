@@ -1,8 +1,8 @@
 {
  "source": {
   "repo": "vedderb/bldc",
-  "commit": "e9e46af990ff2809c862c56f9c226d2be9fb1fcb",
-  "committedAt": "2026-11-09T20:26:18Z"
+  "commit": "87253a999e5a1b48315ca1260bdeacd83d8dc847",
+  "committedAt": "2026-12-19T21:09:16Z"
  },
  "hardware": {
   "40": {
@@ -1785,7 +1785,7 @@
   },
   "JetFleetF6_20s": {
    "files": [
-    "hwconf/JetFleet/hw_JetFleetF6_20s.h"
+    "hwconf/JetFleet/JetFleetF6/hw_JetFleetF6_20s.h"
    ],
    "vin": [
     18,
@@ -1806,7 +1806,7 @@
   },
   "JetFleetF6_24s": {
    "files": [
-    "hwconf/JetFleet/hw_JetFleetF6_24s.h"
+    "hwconf/JetFleet/JetFleetF6/hw_JetFleetF6_24s.h"
    ],
    "vin": [
     18,
@@ -1827,7 +1827,7 @@
   },
   "JetFleetF6_32s": {
    "files": [
-    "hwconf/JetFleet/hw_JetFleetF6_32s.h"
+    "hwconf/JetFleet/JetFleetF6/hw_JetFleetF6_32s.h"
    ],
    "vin": [
     18,
@@ -1844,6 +1844,27 @@
    "currentAbs": [
     0,
     270
+   ]
+  },
+  "JetFleetG18_40s": {
+   "files": [
+    "hwconf/JetFleet/JetFleetG18/hw_JetFleetG18_40s.h"
+   ],
+   "vin": [
+    50,
+    185
+   ],
+   "current": [
+    -300,
+    300
+   ],
+   "currentIn": [
+    -300,
+    300
+   ],
+   "currentAbs": [
+    0,
+    325
    ]
   },
   "KA160": {
@@ -2355,8 +2376,8 @@
     "hwconf/makerbase/75_100/hw_mksesc_75_100_old.h"
    ],
    "vin": [
-    6,
-    120
+    11,
+    86
    ],
    "current": [
     -120,
@@ -2368,7 +2389,7 @@
    ],
    "currentAbs": [
     0,
-    200
+    250
    ]
   },
   "MKSESC_75_100_V2": {
@@ -2376,8 +2397,8 @@
     "hwconf/makerbase/75_100_V2/hw_mksesc_75_100_v2.h"
    ],
    "vin": [
-    6,
-    120
+    11,
+    86
    ],
    "current": [
     -120,
@@ -2389,7 +2410,7 @@
    ],
    "currentAbs": [
     0,
-    200
+    250
    ]
   },
   "MKSESC_75_100_V2_OLD": {
@@ -2397,8 +2418,8 @@
     "hwconf/makerbase/75_100_V2/hw_mksesc_75_100_v2_old.h"
    ],
    "vin": [
-    6,
-    120
+    11,
+    86
    ],
    "current": [
     -120,
@@ -2410,7 +2431,7 @@
    ],
    "currentAbs": [
     0,
-    200
+    250
    ]
   },
   "MKSESC_75_200_V2": {
@@ -2418,16 +2439,16 @@
     "hwconf/makerbase/75_200_V2/hw_mksesc_75_200_v2.h"
    ],
    "vin": [
-    6,
-    120
+    11,
+    86
    ],
    "current": [
-    -300,
-    300
+    -250,
+    250
    ],
    "currentIn": [
-    -280,
-    280
+    -200,
+    200
    ],
    "currentAbs": [
     0,
@@ -2439,16 +2460,16 @@
     "hwconf/makerbase/75_200_V2/hw_mksesc_75_200_v2_old.h"
    ],
    "vin": [
-    6,
-    120
+    11,
+    86
    ],
    "current": [
-    -300,
-    300
+    -250,
+    250
    ],
    "currentIn": [
-    -280,
-    280
+    -200,
+    200
    ],
    "currentAbs": [
     0,
@@ -2460,8 +2481,8 @@
     "hwconf/makerbase/84_100_HP/hw_mksesc_84_100_hp.h"
    ],
    "vin": [
-    6,
-    120
+    11,
+    86
    ],
    "current": [
     -120,
@@ -2473,7 +2494,49 @@
    ],
    "currentAbs": [
     0,
-    200
+    250
+   ]
+  },
+  "MKSESC_84_100_HP_DUAL": {
+   "files": [
+    "hwconf/makerbase/84_100_DUAL/hw_mksesc_84_100_hp_dual.h"
+   ],
+   "vin": [
+    11,
+    86
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    350
+   ]
+  },
+  "MKSESC_84_100_LITE_DUAL": {
+   "files": [
+    "hwconf/makerbase/84_100_DUAL/hw_mksesc_84_100_lite_dual.h"
+   ],
+   "vin": [
+    11,
+    86
+   ],
+   "current": [
+    -150,
+    150
+   ],
+   "currentIn": [
+    -150,
+    150
+   ],
+   "currentAbs": [
+    0,
+    350
    ]
   },
   "MKSESC_84_200_HP": {
@@ -2481,16 +2544,16 @@
     "hwconf/makerbase/84_200_HP/hw_mksesc_84_200_hp.h"
    ],
    "vin": [
-    6,
-    120
+    11,
+    86
    ],
    "current": [
-    -300,
-    300
+    -250,
+    250
    ],
    "currentIn": [
-    -280,
-    280
+    -200,
+    200
    ],
    "currentAbs": [
     0,
